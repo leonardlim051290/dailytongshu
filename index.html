@@ -149,6 +149,47 @@ h2{font-size:24px;line-height:1.15;margin:0 0 4px;letter-spacing:-.01em}
 .bzc small{font-size:13px;color:var(--mute)}
 .bzc select,.bzform select{font:600 18px "Noto Serif SC",Inter,serif;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 6px;width:100%}
 .bzform .birth select{width:auto;font:16px Inter,sans-serif}
+.hm{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+.hmup{grid-column:1/-1}
+.hmstage{position:relative;display:inline-block;max-width:100%;line-height:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.hmstage img{display:block;max-width:100%;max-height:78vh;width:auto;height:auto}
+.hmsvg{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.hmsvg text{text-anchor:middle;font-family:Inter,system-ui,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:calc(var(--hw,3)*1px);stroke-linejoin:round}
+.hmsvg text.zh{font-family:"Noto Serif SC","Songti SC",serif}
+.hmsvg .hmtag{cursor:pointer}
+.hmstage.ctr .hmsvg{touch-action:none;cursor:move}
+.hmstage.tag .hmsvg{cursor:crosshair;outline:3px solid var(--gold);outline-offset:-3px}
+.hmbar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.hmbtn{font:600 15px Inter,sans-serif;min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:4px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.hmbtn.on,.hmsetup .birth button.on{background:var(--red);color:#fff;border-color:var(--red)}
+.hmdot{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;font-size:15px;font-weight:900;flex:none}
+.hmchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.hmstep{border-bottom:1px solid var(--line);padding:4px 0 14px;margin-bottom:12px}
+.hmstep h3{font-size:16px;margin:0 0 4px;color:var(--ink)}
+.hmsetup .why,.hmkua .why,.hmroom .why{font-size:14px;color:var(--mute);margin:4px 0 0}
+.hmrange{width:100%;accent-color:var(--red);height:32px;margin:6px 0 2px}
+.hmcmp{margin-top:10px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--gold) 16%,var(--bg));font-size:14px}
+.hmcmp p{margin:0}
+.hmcv{font:900 34px/1.2 "Noto Serif SC",serif;color:var(--red)}
+.hmem{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;margin-top:10px}
+.hmh{font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;display:inline-block;margin:6px 0}
+.hmkua .kv{font-size:14px}
+.hmh2{font-size:19px;margin:22px 0 10px}
+.hmrooms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.hmroom{border-left:6px solid var(--gold)}
+.hmroom.g{border-left-color:var(--red)}.hmroom.b{border-left-color:var(--bad)}
+.hmroom.foc{outline:3px solid var(--gold)}
+.hmrh{display:flex;gap:10px;align-items:center}
+.hmrh strong{display:block;font-size:17px;line-height:1.2}
+.hmlv{margin-left:auto;font-size:30px;font-weight:900;line-height:1}
+.hmroom.g .hmlv{color:var(--red)}.hmroom.m .hmlv{color:var(--gold)}.hmroom.b .hmlv{color:var(--bad)}
+.hmx{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--mute);cursor:pointer;font-size:15px}
+.hmpts{list-style:none;padding:0;margin:10px 0 0;font-size:15px}
+.hmpts li{display:flex;gap:8px;padding:6px 0;border-top:1px solid var(--line)}
+.hmpts li span{flex:none;font-weight:700;width:14px}
+.hmpts li.up span{color:var(--red)}.hmpts li.dn span{color:var(--bad)}
+@media(max-width:860px){.hm,.hmrooms{grid-template-columns:minmax(0,1fr)}.hmstage{display:block}.hmstage img{width:100%;max-height:none}}
+@media(max-width:420px){.hmem{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.bzgrid{grid-template-columns:minmax(0,1fr)}.fs,.two{grid-template-columns:minmax(0,1fr)}.rate{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr)}.pillars{grid-template-columns:repeat(3,minmax(0,1fr))}.verdict{grid-template-columns:minmax(0,1fr)}.more{grid-template-columns:minmax(0,1fr)}.hours{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:600px){.yj{grid-template-columns:minmax(0,1fr)}.hours{grid-template-columns:repeat(3,minmax(0,1fr))}.nav .sp,.nav .bt{display:none}.nav input{max-width:none;flex:1 1 0;padding:0 8px}.nav button{padding:0 12px}.nav{flex-wrap:nowrap;gap:6px}}
 @media(prefers-reduced-motion:no-preference){.sheet .hero{animation:flip .35s ease-out}@keyframes flip{from{opacity:.4;transform:translateY(-6px)}to{opacity:1;transform:none}}}
@@ -203,6 +244,14 @@ h2{font-size:24px;line-height:1.15;margin:0 0 4px;letter-spacing:-.01em}
       <details class="ex"><summary data-zh="这是什么意思？">What does this mean?</summary><p data-zh="玄空飞星是一种风水方法：九颗星（九种气）每年、每月在住宅的八个方位与中宫之间飞移。站在家的中心，用指南针即可找到各方位。">Flying Stars (玄空飞星) is a feng shui method that moves nine "stars", or energies, around the eight directions of a home and its centre each year and each month. Stand in the middle of your home with a compass to find each area.</p><p data-zh="红色格为吉星：一白事业、四绿文昌、六白贵人、八白财星、九紫喜庆（当今九运，2024至2043年最旺之星）。灰色格为凶星：二黑病符、三碧是非、五黄灾煞、七赤破财。">Red squares hold helpful stars: 1 career, 4 study, 6 mentors, 8 wealth, and 9 joy (the strongest star in the current Period 9, 2024 to 2043). Grey squares hold troublesome ones: 2 illness, 3 arguments, 5 misfortune, 7 loss.</p><p data-zh="一般做法是多用、催旺吉方；凶方宜静：不装修、少噪音，二黑与五黄位常放金属物化解。年星与月星同为凶星的方位要特别小心。">Common practice is to use and brighten the good areas, and keep the bad ones calm: no renovation, little noise, and often metal objects for the 2 and 5. Where the year and month star are both bad, take extra care.</p></details></div>
       <div class="avoid" id="avoid"></div>
     </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2 data-zh="我家平面图风水">Your floorplan feng shui</h2>
+    <p class="sub" data-zh="上传平面图，设定方向和中心，再标记房间。应用会按今年、本月的飞星、太岁等年煞，以及您个人的八宅吉凶方，逐个房间检查并提醒。">Upload your floorplan, set north and the centre, then tag your rooms. The app checks each room against this year's and this month's Flying Stars, the year's afflictions and your own Eight Mansions directions.</p>
+    <div id="home"></div>
   </div>
 </section>
 
@@ -8869,7 +8918,7 @@ function render(){
    <div class="card"><h3>${t('Day officer (建除十二神)','建除十二值星')}</h3><div class="v"><span class="zh">${esc(zh.off)}</span><div><strong>${ZHM?`<span class="zh">${esc(zh.off)}日</span>`:o[0]}</strong><span class="pill ${oc}">${ol}</span></div></div><p>${oDesc}</p>${ZHM?ex('通书每天按十二值星循环：建、除、满、平、定、执、破、危、成、收、开、闭。','每个值星适合不同的事。成、开、定、建、除、满一般为吉；破、危、闭一般为凶；平、执、收介于两者之间。',`今天是${esc(zh.off)}日：${oDesc}`):ex('The Tong Shu cycles every day through 12 officers (建除十二神): Establish, Remove, Full, Balance, Stable, Initiate, Destruction, Danger, Success, Receive, Open, Close.','Each officer favours some kinds of work. Success, Open, Stable, Establish, Remove and Full are generally good. Destruction, Danger and Close are generally poor. Balance, Initiate and Receive are in between.',`Today is ${esc(zh.off)} ${o[0]}: ${oDesc}`)}</div>
    <div class="card"><h3>${t('Yellow or Black Belt (黄道 / 黑道)','黄道 / 黑道')}</h3><div class="v"><span class="zh" style="color:${gGood?'var(--red)':'var(--bad)'}">${esc(zh.god[0])}</span><div><strong>${ZT(zh.god,en.god)}</strong><span class="pill ${gGood?'good':'badp'}">${esc(zh.godType)}日${t(gGood?' · Yellow path, auspicious':' · Black path, inauspicious',gGood?' · 吉':' · 凶')}</span></div></div><p>${gGood?t('A Yellow Belt day: the ruling deity is kind, so the day leans lucky.','黄道日：当值之神吉，整天偏吉。'):t('A Black Belt day: the ruling deity is harsh, so the day leans unlucky.','黑道日：当值之神凶，整天偏凶。')}</p>${ZHM?ex('每天由十二神之一当值。六位吉神为黄道（青龙、明堂、金匮、天德、玉堂、司命），六位凶神为黑道（白虎、天刑、朱雀、天牢、玄武、勾陈）。','很多人选黄道日嫁娶、开业、搬家。十二神同样轮值每个时辰，吉时就是这样来的。'):ex('Each day is ruled by one of 12 deities. Six are kind, the Yellow Belt or 黄道 (Azure Dragon, Bright Hall, Golden Coffer, Heavenly Virtue, Jade Hall, Life Governor). The other six are harsh, the Black Belt or 黑道 (White Tiger, Heavenly Punishment, Vermilion Bird, Heavenly Prison, Black Tortoise, Grappling Hook).','Many people pick a Yellow Belt day for weddings, openings and moves. The same deities also rule each two-hour block, which is where the lucky hours come from.')}</div>
    <div class="card"><h3>${t('Clash of the day','今日冲煞')}</h3><div class="v"><span class="zh">冲${esc(zh.chong)}</span><div><strong>${t(`Clashes the ${esc(ZE[zh.chong])}`,`冲${esc(zh.chong)}，煞${esc(zh.sha)}`)}</strong><span class="pill badp"><span class="zh">${esc(zh.chongGZ)}</span>${ZHM?` · 煞${esc(zh.sha)}方`:` · Sha ${esc(DIRS[zh.sha]||zh.sha)} <span class="zh">煞${esc(zh.sha)}</span>`}</span></div></div><p>${t(`People born in the year of the ${esc(ZE[zh.chong])} should keep big events for another day.`,`属${esc(zh.chong)}的人今天宜把大事改期。`)}</p>${ZHM?ex(`每天都有一个生肖（日柱的地支），与生肖轮上相隔六位的生肖相冲。今天日支属${dayAnimal}，所以冲${esc(zh.chong)}。`,'煞是当天煞气所在的方位。签约、开工等要事不宜面向煞方，也不宜在该方位动土。'):ex(`Every day has an animal (the second character of the day pillar). It clashes with the opposite animal on the zodiac wheel, six places away. Today the day animal is the ${esc(ZE[dayAnimal])}, so it clashes the ${esc(ZE[zh.chong])}.`,'Sha (煞) is the direction of the day\'s killing energy. Avoid facing it for important acts like signing or starting work, and avoid digging in that direction.')}</div>`;
-  renderRate(zh,o,gGood);renderBazi(zh);renderFS(zh);renderComing(d);renderLucky(zh);
+  renderRate(zh,o,gGood);renderBazi(zh);renderFS(zh);renderHome(zh);renderComing(d);renderLucky(zh);
   const li=(a,b)=>a.map((x,i)=>{const e=ZHM?'':(EN_FIX[x]||(b[i]&&b[i]!==x?b[i]:''));return `<li><span class="zh">${esc(x)}</span><span class="e">${esc(e)}</span></li>`}).join('');
   $('yj').innerHTML=`<div class="card yi"><div class="yjh"><span class="zh">宜</span><div><strong>${t('Suitable','宜')}</strong><span>${t('Activities favoured today','今天适合做的事')}</span></div></div><ul class="list">${li(zh.yi,en.yi)}</ul></div>
    <div class="card ji"><div class="yjh"><span class="zh">忌</span><div><strong>${t('Avoid','忌')}</strong><span>${t('Activities to put off today','今天不宜做的事')}</span></div></div><ul class="list">${li(zh.ji,en.ji)}</ul></div>`+`<div style="grid-column:1/-1">${ZHM?ex('「宜」列出通书认为今天适合的事，「忌」列出今天应避免的事。这些是按值星、日柱和当天吉神凶煞，依古典规则推算出来的。','「馀事勿取」表示只推荐所列之事，其他事情照常即可。不同印刷版通书的规则略有不同，所以宜忌可能与您的书稍有差异。'):ex('宜 (yi) lists activities the almanac says go well today, and 忌 (ji) lists ones to put off. They are worked out from the day officer, the day pillar and lucky and unlucky stars of the day, using classical rule tables.','馀事勿取 (Nothing else) means only the listed activities are recommended, so keep everything else ordinary. Different printed Tong Shu books use slightly different rule sets, so lists can vary a little from your book.')}</div>`;
@@ -9016,6 +9065,283 @@ function renderBazi(zh){
   $('bzClear').onclick=()=>{baziStr='';bzEditing=false;try{store&&store.removeItem('ts-bazi')}catch(e){};render()};
 }
 
+// ---- Floorplan feng shui (家居平面图) ----
+const HKEY='ts-home',HIMG='ts-home-img';
+const hmDefault=()=>({up:0,cx:.5,cy:.5,cr:.1,rooms:[],facing:'',view:'fs'});
+let home=(()=>{try{return Object.assign(hmDefault(),JSON.parse(get(HKEY)||'null')||{})}catch(e){return hmDefault()}})();
+let homeImg=get(HIMG)||'',hmImgEl=null,hmW=0,hmH=0,hmMode='',hmMsg='',hmSex=get('ts-sex')||'',hmDel=false,hmZh=null,hmDrag=false,hmFocus=-1;
+let cmpVal=null,cmpOn=false;
+const saveHome=()=>put(HKEY,JSON.stringify(home));
+const SEC=['N','NE','E','SE','S','SW','W','NW'];
+const OPP={N:'S',S:'N',E:'W',W:'E',NE:'SW',SW:'NE',NW:'SE',SE:'NW'};
+const TRIG={N:['Kan','坎'],S:['Li','离'],E:['Zhen','震'],SE:['Xun','巽'],W:['Dui','兑'],NW:['Qian','乾'],NE:['Gen','艮'],SW:['Kun','坤']};
+const GUA={1:'N',2:'SW',3:'E',4:'SE',6:'NW',7:'W',8:'NE',9:'S'};
+const EMN=['生气','天医','延年','伏位','祸害','五鬼','六煞','绝命'],EMG=EMN.slice(0,4);
+const EMI={生气:['Sheng Qi','wealth, career and energy','财运、事业、活力'],天医:['Tian Yi','health and helpers','健康、贵人'],延年:['Yan Nian','relationships and long life','人缘、感情、长寿'],伏位:['Fu Wei','stability, study and calm','稳定、学习、平安'],祸害:['Huo Hai','mishaps and petty trouble','小灾、不顺'],五鬼:['Wu Gui','fire, theft and gossip','火灾、盗窃、小人'],六煞:['Liu Sha','scandal and relationship trouble','桃花劫、是非'],绝命:['Jue Ming','the worst: illness and loss','最凶：疾病、破败']};
+const EML={1:'SE E S N W NE NW SW',2:'NE W NW SW E SE S N',3:'S N SE E SW NW NE W',4:'N S E SE NW SW W NE',6:'W NE SW NW SE E N S',7:'NW SW NE W N S SE E',8:'SW NW W NE S N E SE',9:'E SE N S NE W SW NW'};
+const RT={door:['门','Main door','大门','#b0101d'],bed:['卧','Bedroom','卧室','#7b3fa0'],kit:['灶','Kitchen / stove','厨房（炉灶）','#d9700b'],wc:['厕','Toilet','厕所','#2a6fb0'],desk:['桌','Desk / study','书桌','#2e8b57'],liv:['厅','Living room','客厅','#8b5a2b']};
+const AFN={ts:['Tai Sui','太岁'],sp:['Year Breaker','岁破'],ss:['Three Killings','三煞'],y5:['Five Yellow','五黄'],y2:['Illness 2','二黑'],m5:['Five Yellow (month)','月五黄'],m2:['Illness 2 (month)','月二黑']};
+const CURE={2:['put metal here (a brass gourd or metal wind chime), avoid red and keep the area quiet.','宜放金属物品化解（铜葫芦或金属风铃），避免红色，保持安静。'],5:['the strongest bad star. Put metal here (a brass bell, six emperor coins or a salt-water cure), avoid red, and do not renovate or drill.','最凶之星。宜放金属物品化解（铜铃、六帝钱或盐水），避免红色，切勿装修、钻墙。'],3:['use a touch of red (a rug or cushion) to calm arguments, and do not add more plants.','可用一点红色（地毯或抱枕）化解口舌，不宜再添植物。'],7:['use still water or blue and black items, and keep valuables locked away.','可用静水或蓝色、黑色物品化解，贵重物品要收好。']};
+const BOOST={1:['good for career. A small water feature or blue items help.','利事业，可放小型水景或蓝色物品。'],4:['good for study and romance. A healthy plant helps.','利读书与感情，可放一盆健康的植物。'],6:['brings mentors and authority. Metal decor helps.','利贵人与权力，可放金属摆设。'],8:['steady wealth. Keep it used and tidy; crystals or earthy colours help.','利正财，宜常用、整洁，可放水晶或土色物品。'],9:['the ruling star of Period 9, for joy and success. Bright lights and red help.','九运当旺之星，主喜庆与成功，宜明亮灯光与红色。']};
+const dn=k=>t(DN[k][0],DN[k][1]);
+const sdn=n=>t(`${STAR[n][1]}`,`${STAR[n][0]}`);
+function kuaInfo(){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(birth)||!hmSex)return null;
+  const [y,m,d]=birth.split('-').map(Number);
+  const gz=Solar.fromYmdHms(y,m,d,12,0,0).getLunar().getYearInGanZhiExact();
+  const gzOf=yy=>{const i=((yy-4)%60+60)%60;return STEMS[i%10]+BR[i%12]};
+  const sy=gzOf(y)===gz?y:y-1;
+  let k=hmSex==='M'?(11-sy%9)%9:(sy%9+4)%9;if(k===0)k=9;if(k===5)k=hmSex==='M'?2:8;
+  const em={},dir={};EML[k].split(' ').forEach((s,i)=>{em[s]=EMN[i];dir[EMN[i]]=s});
+  return {k,sy,east:[1,3,4,9].includes(k),em,dir};
+}
+function homeInfo(zh){
+  const yc=chart(zh.yStar),mc=chart(zh.mStar),yi=BR.indexOf(zh.yZhi),aff={};
+  const add=(k,a)=>{if(k)(aff[k]=aff[k]||[]).push(a)};
+  add(BR_DIR[yi],'ts');add(BR_DIR[(yi+6)%12],'sp');add(SANSHA[zh.yZhi],'ss');add(where(yc,5),'y5');add(where(yc,2),'y2');add(where(mc,5),'m5');add(where(mc,2),'m2');
+  return {yc,mc,aff};
+}
+function secOf(x,y){
+  const dx=(x-home.cx)*hmW,dy=(y-home.cy)*hmH;
+  if(Math.hypot(dx,dy)<home.cr*Math.min(hmW,hmH))return 'C';
+  const b=((Math.atan2(dx,-dy)*180/Math.PI+home.up)%360+360)%360;
+  return SEC[Math.floor(((b+22.5)%360)/45)];
+}
+function judge(r,info,kua){
+  const s=r.sec,ty=r.type,pts=[];let sc=0;
+  const P=(g,en,zh)=>{pts.push([g,t(en,zh)]);sc+=g};
+  const ys=info.yc[s],ms=info.mc[s],af=info.aff[s]||[],em=kua&&s!=='C'?kua.em[s]:null,good=em&&EMG.includes(em);
+  const st=STAR[ys],sname=t(`This year's star here is ${st[1]}`,`今年此方位飞星为${st[0]}`);
+  // centre rules
+  if(s==='C'){
+    if(ty==='wc')P(-2,'A toilet in the centre of the home is a classic problem (it drains the heart of the house). Keep it spotless, door closed and lid down, and add a plant or a bowl of salt.','厕所位于住宅中心是常见大忌（污秽居中宫）。务必保持洁净，门常关、马桶盖盖上，可放植物或一碗盐。');
+    else if(ty==='kit')P(-2,'A stove in the centre of the home is traditionally avoided (火烧天心, fire burns the heart). Keep it clean and not too hot in colour; if you can, cook elsewhere.','炉灶位于住宅中心，传统称「火烧天心」，宜避免。保持整洁，少用红色；若可能，改在别处煮食。');
+    else if(ty==='door')pts.push([0,t('A main door is normally on an outside wall. Move this tag to where the door is.','大门一般在外墙上，请把标记移到大门的实际位置。')]);
+    else pts.push([0,t('The centre is the heart of the home. Keep it open, bright and tidy.','中宫是住宅的心脏，宜开阔、明亮、整洁。')]);
+  }
+  // annual star
+  if(ty==='kit'){
+    if(ys===2||ys===5)P(ys===5?-3:-2,`${sname}. Fire from the stove strengthens this bad earth star, a well-known bad mix. Keep the kitchen clean, add metal, and avoid red decor.`,`${sname}。炉火生旺此凶土星，是有名的不利组合。厨房宜保持整洁，加放金属，避免红色装饰。`);
+    else if(ys===7)P(1,`${sname}. The stove's fire controls this loss star, which is good.`,`${sname}。炉火克制七赤破财星，反而有利。`);
+    else pts.push([0,`${sname}${t(': ','：')}${t(st[2],st[3])}${t('.','。')}`]);
+  }else if(ty==='wc'){
+    if(st[4])pts.push([-1,t(`${sname}, a good star, which a toilet wastes. Keep it clean and the door closed.`,`${sname}，为吉星，厕所在此会浪费吉气。宜保持清洁，门常关。`)]);
+    else pts.push([0,t(`${sname} (${st[2]}). A toilet here helps flush it away; keep it clean.`,`${sname}（${st[3]}）。厕所在此可冲走凶气，保持清洁即可。`)]);
+  }else{
+    if(st[4])P(1,`${sname}: ${BOOST[ys][0]}`,`${sname}：${BOOST[ys][1]}`);
+    else P(ys===5?-3:ys===2?-2:-1,`${sname}: ${CURE[ys][0]}`,`${sname}：${CURE[ys][1]}`);
+  }
+  if(ty!=='wc'&&(ms===5||ms===2)&&ys!==ms)P(-1,`This month ${STAR[ms][1]} also passes through. Keep it quiet and avoid works here this month.`,`本月${STAR[ms][0]}也飞临此处，本月宜静，不宜动工。`);
+  // afflictions
+  if(af.includes('ts'))pts.push([-1,t('Tai Sui (太岁) sits here this year: do not renovate or drill, and do not sit facing this direction.','今年太岁在此：不宜装修、钻墙，也不宜面向此方而坐。')]);
+  if(af.includes('sp')){if(ty==='door')P(-1,'The Year Breaker (岁破) is at the door. Avoid renovating the door this year and keep the entrance calm.','岁破在大门：今年不宜修门，入口保持平静。');else pts.push([-1,t('The Year Breaker (岁破) is here: avoid starting works in this area.','岁破在此：此区域不宜动工。')])}
+  if(af.includes('ss'))pts.push([-1,t('Three Killings (三煞) is here: do not renovate, and do not sit with your back to this direction.','三煞在此：不宜装修，也不宜背对此方而坐。')]);
+  // Eight Mansions (personal)
+  if(s!=='C'){
+    if(!kua)pts.push([0,t('Add your birth date and gender to see your personal Eight Mansions reading.','输入出生日期和性别，即可看个人八宅吉凶。')]);
+    else{
+      const nm=t(`${EMI[em][0]} (${em}), your ${EMI[em][1]} direction`,`您的${em}方（${EMI[em][2]}）`);
+      if(ty==='kit'){if(good)P(-1,`The stove sits in ${nm}, which burns your good luck. If you can, turn the stove so you cook facing a good direction.`,`炉灶坐在${nm}，会烧掉吉气。若可能，调整炉灶，使煮食时面向吉方。`);else P(1,`The stove sits in ${nm}. Traditionally this is right: the fire presses down the bad direction (坐凶向吉).`,`炉灶坐在${nm}，传统认为正好以火压凶（坐凶向吉）。`)}
+      else if(ty==='wc'){if(good)P(-1,`The toilet is in ${nm}, which drains it. Keep the door closed and the lid down, and add a plant.`,`厕所在${nm}，会泄掉吉气。门常关、马桶盖盖上，可放植物。`);else P(1,`The toilet is in ${nm}. Good: it flushes away a bad direction.`,`厕所在${nm}，正好冲走凶气，属于好的位置。`)}
+      else if(good)P(1,`This is ${nm}. Good.`,`这里是${nm}，吉。`);
+      else P(-1,`This is ${nm}. Spend less time here if you can.`,`这里是${nm}，凶，宜少逗留。`);
+    }
+  }
+  if(kua){
+    if(ty==='bed')pts.push([0,t(`Sleep with the top of your head pointing ${dn(kua.dir['天医'])} (Tian Yi, health) or ${dn(kua.dir['生气'])} (Sheng Qi).`,`睡觉时头部朝向${dn(kua.dir['天医'])}（天医，健康）或${dn(kua.dir['生气'])}（生气）。`)]);
+    if(ty==='desk')pts.push([0,t(`Sit facing ${dn(kua.dir['生气'])} (Sheng Qi, career) or ${dn(kua.dir['伏位'])} (Fu Wei, study), with a wall behind you.`,`坐时面向${dn(kua.dir['生气'])}（生气，事业）或${dn(kua.dir['伏位'])}（伏位，读书），背后有墙为靠。`)]);
+    if(ty==='door')pts.push([0,t(`The best door for you faces ${dn(kua.dir['生气'])} (Sheng Qi).`,`对您最好的大门朝向是${dn(kua.dir['生气'])}（生气）。`)]);
+  }
+  if(ty==='desk'&&(ys===4||ms===4))pts.push([1,t('The study star 4 (文昌) is here: a great desk spot for study and exams.','文昌星四绿在此，非常适合读书、考试。')]);
+  return {sc,pts,lv:sc>=1?['吉','Good','g']:sc<=-2?['凶','Needs care','b']:['平','Mixed','m']};
+}
+function edgeDist(b){
+  const a=(b-home.up)*Math.PI/180,dx=Math.sin(a),dy=-Math.cos(a),cx=home.cx*hmW,cy=home.cy*hmH;let d=Infinity;
+  if(dx>1e-6)d=Math.min(d,(hmW-cx)/dx);if(dx<-1e-6)d=Math.min(d,-cx/dx);if(dy>1e-6)d=Math.min(d,(hmH-cy)/dy);if(dy<-1e-6)d=Math.min(d,-cy/dy);return Math.max(0,d);
+}
+function drawHome(){
+  const svg=$('hmSvg');if(!svg||!hmW||!hmZh)return;
+  const W=hmW,H=hmH,cx=home.cx*W,cy=home.cy*H,u=Math.min(W,H),cr=home.cr*u,R=Math.hypot(W,H)*2;
+  const info=homeInfo(hmZh),kua=kuaInfo(),em=home.view==='em'&&kua;
+  const pt=(b,r)=>{const a=(b-home.up)*Math.PI/180;return [cx+r*Math.sin(a),cy-r*Math.cos(a)].map(v=>v.toFixed(1)).join(',')};
+  const f=u*.045,lw=Math.max(1.5,u*.004);
+  let g=`<defs><pattern id="hmHatch" width="${u*.03}" height="${u*.03}" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="${u*.03}" stroke="rgba(20,20,20,.38)" stroke-width="${lw*1.2}"/></pattern></defs>`;
+  let lab='';
+  SEC.forEach((k,i)=>{
+    const b=i*45,poly=`M${cx.toFixed(1)},${cy.toFixed(1)} L${pt(b-22.5,R)} L${pt(b+22.5,R)} Z`;
+    const ys=info.yc[k],ms=info.mc[k],af=info.aff[k]||[];
+    const ok=em?EMG.includes(kua.em[k]):STAR[ys][4];
+    const bad=!em&&(ys===5||ys===2||af.some(a=>a==='ts'||a==='sp'||a==='ss'));
+    g+=`<path d="${poly}" fill="${ok?'rgba(200,16,46,.15)':'rgba(40,40,40,.16)'}"/>`;
+    if(bad)g+=`<path d="${poly}" fill="url(#hmHatch)"/>`;
+    const d=edgeDist(b),r=Math.max(cr+f*2.2,Math.min(d*.58,d-f*2.4));
+    const [lx,ly]=pt(b,r).split(',').map(Number);
+    const col=ok?'#a80f1c':'#222';
+    lab+=`<text x="${lx}" y="${ly-f*1.1}" font-size="${f*.9}" fill="${col}" font-weight="700">${ZHM?DN[k][1]:k}</text>`;
+    if(em){const e=kua.em[k];lab+=`<text x="${lx}" y="${ly+f*.45}" font-size="${f*1.15}" fill="${col}" font-weight="900" class="zh">${e}</text>`;if(!ZHM)lab+=`<text x="${lx}" y="${ly+f*1.5}" font-size="${f*.72}" fill="${col}">${EMI[e][0]}</text>`}
+    else{lab+=`<text x="${lx}" y="${ly+f*.75}" font-size="${f*1.7}" fill="${col}" font-weight="900" class="zh">${ys}<tspan font-size="${f*.8}" font-weight="700" dx="${f*.15}">${t('m','月')}${ms}</tspan></text>`;
+      const tags=af.map(a=>AFN[a][1]);
+      if(tags.length)lab+=`<text x="${lx}" y="${ly+f*1.85}" font-size="${f*.68}" fill="#111" font-weight="700" class="zh">${tags.slice(0,3).join('·')}</text>`+(tags.length>3?`<text x="${lx}" y="${ly+f*2.6}" font-size="${f*.68}" fill="#111" font-weight="700" class="zh">${tags.slice(3).join('·')}</text>`:'');}
+  });
+  SEC.forEach((k,i)=>{g+=`<line x1="${cx}" y1="${cy}" x2="${pt(i*45+22.5,R).replace(',','" y2="')}" stroke="#a80f1c" stroke-width="${lw}" stroke-dasharray="${lw*4} ${lw*2.5}"/>`});
+  g+=`<circle cx="${cx}" cy="${cy}" r="${cr}" fill="rgba(255,255,255,.7)" stroke="#a80f1c" stroke-width="${lw}"/>`;
+  const [nx,ny]=pt(0,cr*.95).split(',');
+  g+=`<line x1="${cx}" y1="${cy}" x2="${nx}" y2="${ny}" stroke="#a80f1c" stroke-width="${lw*2}"/><circle cx="${nx}" cy="${ny}" r="${f*.62}" fill="#a80f1c"/><text x="${nx}" y="${+ny+f*.3}" font-size="${f*.8}" fill="#fff" font-weight="900" style="stroke:none">${t('N','北')}</text>`;
+  if(!em)g+=`<text x="${cx}" y="${cy+cr*.62}" font-size="${f*.9}" fill="#222" font-weight="900" class="zh">${info.yc.C}<tspan font-size="${f*.6}" dx="${f*.1}">${t('m','月')}${info.mc.C}</tspan></text>`;
+  g+=`<circle cx="${cx}" cy="${cy}" r="${lw*2.2}" fill="#a80f1c"/>`;
+  g+=lab;
+  const cnt={};
+  home.rooms.forEach((r,i)=>{const c=RT[r.type];if(!c)return;const x=r.x*W,y=r.y*H,rr=u*.038;cnt[r.type]=(cnt[r.type]||0)+1;
+    g+=`<g data-ri="${i}" class="hmtag${hmFocus===i?' on':''}"><circle cx="${x}" cy="${y}" r="${rr*(hmFocus===i?1.25:1)}" fill="${c[3]}" stroke="#fff" stroke-width="${lw*1.4}"/><text x="${x}" y="${y+rr*.36}" font-size="${rr*1.05}" fill="#fff" font-weight="900" class="zh" style="stroke:none">${c[0]}</text></g>`});
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.innerHTML=g;
+  svg.style.setProperty('--hw',f*.22);
+}
+function compassMsg(s){const el=$('hmCmpMsg');if(el)el.textContent=s}
+function onHeading(e){
+  let h=null;
+  if(typeof e.webkitCompassHeading==='number'&&!isNaN(e.webkitCompassHeading))h=e.webkitCompassHeading;
+  else if(e.absolute&&typeof e.alpha==='number')h=(360-e.alpha)%360;
+  if(h===null)return;
+  const so=(screen.orientation&&screen.orientation.angle)||window.orientation||0;
+  cmpVal=Math.round((h+so+360)%360);
+  const el=$('hmCmpVal');if(el)el.textContent=`${cmpVal}° · ${dn(SEC[Math.floor(((cmpVal+22.5)%360)/45)])}`;
+}
+async function startCompass(){
+  if(typeof DeviceOrientationEvent==='undefined'){compassMsg(t('This device has no compass. Use the slider instead.','此设备没有指南针，请用滑杆调整。'));return}
+  if(typeof DeviceOrientationEvent.requestPermission==='function'){
+    try{const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted'){compassMsg(t('Compass access was not allowed. Use the slider instead.','未允许使用指南针，请用滑杆调整。'));return}}catch(err){compassMsg(t('Compass access was not allowed. Use the slider instead.','未允许使用指南针，请用滑杆调整。'));return}
+  }
+  cmpOn=true;cmpVal=null;
+  window.addEventListener('deviceorientationabsolute',onHeading);window.addEventListener('deviceorientation',onHeading);
+  renderHome(hmZh);
+  setTimeout(()=>{if(cmpOn&&cmpVal===null)compassMsg(t('No compass reading yet. On a computer there is no compass; use the slider.','还没有读到指南针数据。电脑没有指南针，请用滑杆调整。'))},3000);
+}
+function stopCompass(){cmpOn=false;window.removeEventListener('deviceorientationabsolute',onHeading);window.removeEventListener('deviceorientation',onHeading)}
+function autoCentre(src){
+  const w0=src.naturalWidth||src.width,h0=src.naturalHeight||src.height,s=Math.min(1,240/Math.max(w0,h0)),w=Math.max(1,Math.round(w0*s)),h=Math.max(1,Math.round(h0*s));
+  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(src,0,0,w,h);
+  let d;try{d=x.getImageData(0,0,w,h).data}catch(e){return [.5,.5]}
+  let x0=w,y0=h,x1=-1,y1=-1;const m=Math.round(Math.min(w,h)*.02);
+  for(let j=m;j<h-m;j++)for(let i=m;i<w-m;i++){const p=(j*w+i)*4;if(d[p]*.3+d[p+1]*.59+d[p+2]*.11<140){if(i<x0)x0=i;if(i>x1)x1=i;if(j<y0)y0=j;if(j>y1)y1=j}}
+  if(x1<0)return [.5,.5];return [(x0+x1)/2/w,(y0+y1)/2/h];
+}
+function loadPlan(file){
+  const rd=new FileReader();
+  rd.onload=()=>{const im=new Image();
+    im.onload=()=>{const s=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+      const url=c.toDataURL('image/jpeg',.85),[ax,ay]=autoCentre(c);
+      home=Object.assign(hmDefault(),{view:home.view,facing:home.facing,cx:ax,cy:ay});homeImg=url;hmImgEl=null;hmMode='';hmFocus=-1;hmMsg='';
+      try{if(!store)throw 0;store.setItem(HIMG,url)}catch(err){hmMsg=t('There is not enough storage on this device to keep the plan, so it will be gone when you close the app.','此设备储存空间不足，关闭后平面图不会保存。')}
+      saveHome();renderHome(hmZh);const st=$('hmStage');if(st)st.scrollIntoView({behavior:'smooth',block:'start'})};
+    im.onerror=()=>{hmMsg=t("Couldn't read that image. Try a JPG or PNG screenshot of your plan.",'无法读取这张图片，请改用平面图的 JPG 或 PNG 截图。');renderHome(hmZh)};
+    im.src=rd.result};
+  rd.readAsDataURL(file);
+}
+function renderHome(zh){
+  hmZh=zh;const box=$('home');if(!box)return;
+  const kua=kuaInfo(),info=homeInfo(zh),b=/^\d{4}-\d{2}-\d{2}$/.test(birth);
+  const sexSel=`<select id="hmSex" aria-label="${t('Gender','性别')}"><option value=""${hmSex?'':' selected'}>${t('Gender…','性别…')}</option><option value="M"${hmSex==='M'?' selected':''}>${t('Male','男')}</option><option value="F"${hmSex==='F'?' selected':''}>${t('Female','女')}</option></select>`;
+  const facSel=`<select id="hmFace" aria-label="${t('Main door faces','大门朝向')}"><option value="">${t('Not set','未设定')}</option>${SEC.map(k=>`<option value="${k}"${home.facing===k?' selected':''}>${dn(k)}</option>`).join('')}</select>`;
+  // personal card
+  let kc=`<div class="card hmkua"><h3>${t('Your Eight Mansions (八宅) directions','您的八宅命卦')}</h3>`;
+  if(!b)kc+=`<p>${t('Add your birth date in “For you” at the top first.','请先在上方「个人运势」输入出生日期。')}</p><div class="birth">${sexSel}</div>`;
+  else if(!kua)kc+=`<p>${t('Choose your gender to work out your Kua number (命卦). Men and women count differently.','请选择性别以推算命卦（男女算法不同）。')}</p><div class="birth">${sexSel}</div>`;
+  else{
+    const row=e=>`<div class="kv"><span><b class="zh">${e}</b>${ZHM?'':` ${EMI[e][0]}`} · ${t(EMI[e][1],EMI[e][2])}</span><span>${dn(kua.dir[e])}</span></div>`;
+    kc+=`<div class="v"><span class="zh" style="font:900 40px/1 'Noto Serif SC',serif;color:var(--red)">${t(TRIG[GUA[kua.k]][1],TRIG[GUA[kua.k]][1]+'卦')}</span><div><strong>${t(`Kua ${kua.k} · ${kua.east?'East':'West'} group`,`命卦 ${kua.k} · ${kua.east?'东四命':'西四命'}`)}</strong><span class="why">${t(`Solar year ${kua.sy}`,`按立春计 ${kua.sy} 年`)}</span></div><div class="birth" style="margin:0 0 0 auto">${sexSel}</div></div>
+      <div class="hmem"><div><p class="hmh good">${t('Good directions','吉方')}</p>${EMG.map(row).join('')}</div><div><p class="hmh badp">${t('Bad directions','凶方')}</p>${EMN.slice(4).map(row).join('')}</div></div>`;
+  }
+  const fac=home.facing;
+  kc+=`<div class="birth" style="margin-top:12px"><label for="hmFace">${t('Main door faces (stand inside, look out):','大门朝向（站在门内往外看）：')}</label>${facSel}</div>`;
+  if(fac){const sit=OPP[fac],tr=TRIG[sit],he=['N','S','E','SE'].includes(sit);
+    kc+=`<p class="why">${t(`Sits ${DN[sit][0]}, faces ${DN[fac][0]}: a ${tr[0]} (${tr[1]}) house, ${he?'East':'West'} group.`,`坐${DN[sit][1]}向${DN[fac][1]}：${tr[1]}宅，${he?'东四宅':'西四宅'}。`)} ${kua?(kua.east===he?t('It matches your group. Good.','与您的命卦同组，相配。'):t('It is the other group from you. That is common; what matters most is putting your bed, desk and door use in your good sectors.','与您的命卦不同组。这很常见，最重要的是把床、书桌和常用的门放在您的吉方。')):''}</p>`}
+  kc+=(ZHM?ex('八宅法按出生年份（以立春为界）和性别推算命卦，分为东四命（1、3、4、9）和西四命（2、6、7、8）。每人有四个吉方、四个凶方。','吉方宜放床、书桌、常用的门；厨房炉灶和厕所反而宜放在凶方，以「压凶」或「冲走凶气」。'):ex('Eight Mansions (八宅) works out your Kua number (命卦) from your birth year (counted from Li Chun, about 4 February) and gender. Kua 1, 3, 4 and 9 are the East group; 2, 6, 7 and 8 are the West group. Each person has four good and four bad directions.','Put your bed, desk and the door you use most in good sectors. The kitchen stove and toilet are the opposite: they are best in bad sectors, where they "press down" or "flush away" the bad energy.'))+`</div>`;
+  if(!homeImg){
+    box.innerHTML=`<div class="hm"><div class="card hmup"><p style="margin:0 0 12px">${t('Upload a picture of your floorplan: a photo, a screenshot, or the plan from your property listing. It stays on this device only and is never sent anywhere.','上传您家的平面图：照片、截图或房产资料上的图都可以。图片只保存在本设备上，不会上传到任何地方。')}</p>
+      <label class="hmbtn on"><input type="file" accept="image/*" id="hmFile" hidden>${t('Upload floorplan','上传平面图')}</label>${hmMsg?`<p class="why" role="status">${esc(hmMsg)}</p>`:''}
+      ${ZHM?ex('步骤：一、上传平面图。二、设定方向（用手机指南针，或按图上的指北针转动）。三、拖动中心点到房子的中心。四、点选「大门」「卧室」等，再点图上的位置标记房间。','应用会把房子分成八个方位和中宫，标出今年与本月的飞星、太岁、岁破、三煞，以及您个人的八宅吉凶方，并逐个房间给出提醒和建议。房间需要您自己标记；自动识别房间需要付费的 AI 服务，目前没有使用。'):ex('Steps: 1. Upload your plan. 2. Set the direction (with your phone\'s compass, or by matching the north arrow on the plan). 3. Drag the centre point to the middle of your home. 4. Pick “Main door”, “Bedroom” and so on, then tap the plan to tag each room.','The app splits the home into eight directions plus the centre, marks this year\'s and this month\'s Flying Stars, Tai Sui, Year Breaker and Three Killings, and your own Eight Mansions good and bad directions, then gives notes and suggestions for each room. You tag the rooms yourself; recognising rooms automatically would need a paid AI service, so it isn\'t used.')}</div>${kc}</div>`;
+    $('hmFile').onchange=e=>{const fl=e.target.files&&e.target.files[0];if(fl)loadPlan(fl)};
+    bindHomeCommon();return;
+  }
+  const upDir=dn(SEC[Math.floor(((home.up+22.5)%360)/45)]);
+  const chips=Object.entries(RT).map(([k,c])=>`<button class="hmbtn${hmMode===k?' on':''}" data-mode="${k}"><span class="hmdot zh" style="background:${c[3]}">${c[0]}</span>${t(c[1],c[2])}</button>`).join('');
+  const em=home.view==='em';
+  // rooms report
+  const cnt={},tot={};home.rooms.forEach(r=>tot[r.type]=(tot[r.type]||0)+1);
+  const rooms=home.rooms.map((r,i)=>{r.sec=secOf(r.x,r.y);const c=RT[r.type];if(!c)return '';cnt[r.type]=(cnt[r.type]||0)+1;const j=judge(r,info,kua);
+    const name=t(c[1],c[2])+(tot[r.type]>1?' '+cnt[r.type]:'');
+    return `<div class="card hmroom ${j.lv[2]}${hmFocus===i?' foc':''}" id="hmR${i}"><div class="hmrh"><span class="hmdot zh" style="background:${c[3]}">${c[0]}</span><div><strong>${esc(name)}</strong><span class="why">${r.sec==='C'?t('Centre','中宫'):dn(r.sec)} · ${t('year star','年星')} ${info.yc[r.sec]} · ${t('month','月星')} ${info.mc[r.sec]}${kua&&r.sec!=='C'?` · <span class="zh">${kua.em[r.sec]}</span>`:''}</span></div><span class="hmlv zh">${j.lv[0]}</span><button class="hmx" data-del="${i}" aria-label="${t('Remove','删除')}">✕</button></div>
+      <ul class="hmpts">${j.pts.map(([g,s])=>`<li class="${g>0?'up':g<0?'dn':''}"><span>${g>0?'＋':g<0?'－':'·'}</span>${esc(s)}</li>`).join('')}</ul></div>`}).join('');
+  // sectors to watch
+  const watch=[['y5',t('Five Yellow this year: no renovation or drilling; add metal, avoid red.','今年五黄：不宜装修、钻墙；宜放金属，避免红色。')],['y2',t('Illness star 2 this year: keep quiet; add metal (brass gourd).','今年二黑病符：宜静；可放金属（铜葫芦）。')],['m5',t('Five Yellow this month: avoid works here this month.','本月五黄：本月此处不宜动工。')],['ts',t('Tai Sui: do not face it or dig here.','太岁：不可面向、不可动土。')],['sp',t('Year Breaker: avoid starting works.','岁破：不宜开工。')],['ss',t('Three Killings: do not sit with your back to it.','三煞：不宜背对而坐、不宜装修。')]];
+  const wl=watch.map(([a,txt])=>{const k=Object.keys(info.aff).find(s=>info.aff[s].includes(a));if(!k)return '';const here=home.rooms.map((r,i)=>r.sec===k&&RT[r.type]?t(RT[r.type][1],RT[r.type][2]):null).filter(Boolean);return `<div class="kv"><span><b>${t(AFN[a][0],AFN[a][1])}</b> · ${txt}${here.length?`<br><b style="color:var(--red)">${t('In your plan: ','您图中此处有：')}${esc([...new Set(here)].join(t(', ','、')))}</b>`:''}</span><span>${D(k)}</span></div>`}).join('');
+  box.innerHTML=`<div class="hm">
+    <div>
+      <div class="hmbar" role="group" aria-label="${t('View','视图')}"><button class="hmbtn${em?'':' on'}" data-view="fs">${t('Flying Stars (year/month)','飞星（年/月）')}</button><button class="hmbtn${em?' on':''}" data-view="em">${t('Eight Mansions (you)','八宅（个人）')}</button></div>
+      <div class="hmstage${hmMode==='ctr'?' ctr':hmMode?' tag':''}" id="hmStage"><svg id="hmSvg" class="hmsvg" role="img" aria-label="${t('Your floorplan with the feng shui grid','带风水方位格的平面图')}"></svg></div>
+      <p class="note" id="hmHint">${hmMode==='ctr'?t('Drag or tap on the plan to move the centre. Tap “Done” when finished.','在图上拖动或点击以移动中心点，完成后点「完成」。'):hmMode?t(`Now tap the plan where the ${RT[hmMode][1].toLowerCase()} is.`,`现在点击图上${RT[hmMode][2]}的位置。`):em&&!kua?t('Add your birth date and gender (right) to see your personal directions.','请在旁边输入出生日期和性别，查看个人吉凶方。'):em?t('Red: your good directions. Grey: your bad directions.','红色：您的吉方。灰色：您的凶方。'):t(`Big number: year star. “m” number: month star. Red: good star. Grey: bad star. Hatched: Five Yellow (五黄), Illness 2 (二黑), Tai Sui (太岁), Year Breaker (岁破) or Three Killings (三煞); 月 marks this month's. For ${zh.y} year, ${zh.m} month.`,`大数字：年飞星；「月」后数字：月飞星。红色为吉星，灰色为凶星，斜线为五黄、二黑、太岁、岁破或三煞。按${zh.y}年${zh.m}月。`)}</p>
+      ${hmMsg?`<p class="why" role="status">${esc(hmMsg)}</p>`:''}
+    </div>
+    <div>
+      <div class="card hmsetup">
+        <div class="hmstep"><h3>1 · ${t('Set the direction','设定方向')}</h3>
+          <p class="why">${t(`The top of your plan points <b>${home.up}°</b> (${upDir}). If your plan has a north arrow, turn the slider until the red 北/N marker points the same way.`,`平面图的上方朝向 <b>${home.up}°</b>（${upDir}）。若图上有指北针，转动滑杆，让红色「北」标记与它同向。`)}</p>
+          <input type="range" class="hmrange" id="hmUp" min="0" max="359" step="1" value="${home.up}" aria-label="${t('Direction the top of the plan points','平面图上方的朝向')}">
+          <div class="birth"><button data-rot="-15">↺ 15°</button><button data-rot="15">↻ 15°</button><button data-rot="0">${t('North at top','北在上')}</button><button id="hmCmp">${t('Use phone compass','用手机指南针')}</button></div>
+          ${cmpOn?`<div class="hmcmp"><p>${t('Stand inside your home and hold the phone flat, with its top pointing the same way as the top of your plan. Keep away from fridges and metal.','站在家中，手机平放，让手机顶部与平面图的上方同一方向，远离冰箱和金属物品。')}</p><p class="hmcv" id="hmCmpVal">${cmpVal===null?'…':`${cmpVal}°`}</p><div class="birth"><button id="hmCmpUse">${t('Use this','使用这个方向')}</button><button id="hmCmpStop">${t('Cancel','取消')}</button></div></div>`:''}
+          <p class="why" id="hmCmpMsg" role="status"></p></div>
+        <div class="hmstep"><h3>2 · ${t('Set the centre','设定中心')}</h3>
+          <p class="why">${t('The red dot is the centre of your home (中宫). For an L-shaped home, use the middle of the whole outline.','红点是住宅中心（中宫）。L 形等不规则户型，取整个外框的中心。')}</p>
+          <div class="birth"><button class="${hmMode==='ctr'?'on':''}" data-mode="ctr">${hmMode==='ctr'?t('Done','完成'):t('Move centre','移动中心')}</button><button id="hmAuto">${t('Auto-find centre','自动找中心')}</button></div></div>
+        <div class="hmstep"><h3>3 · ${t('Tag your rooms','标记房间')}</h3>
+          <p class="why">${t('Pick a room type, then tap where it is on the plan. Tag the main door, bedrooms, the stove, toilets and your desk.','先选房间类型，再点击图上的位置。请标记大门、卧室、炉灶、厕所和书桌。')}</p>
+          <div class="hmchips">${chips}</div></div>
+        <div class="hmstep birth" style="border-bottom:0;padding-bottom:0"><label class="hmbtn"><input type="file" accept="image/*" id="hmFile" hidden>${t('Replace plan','更换平面图')}</label><button class="hmbtn" id="hmClear">${hmDel?t('Tap again to remove','再点一次即删除'):t('Remove plan','删除平面图')}</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="hmrep">
+    <h3 class="hmh2">${t('Room by room','逐个房间')}</h3>
+    ${rooms?`<div class="hmrooms">${rooms}</div>`:`<p class="why">${t('No rooms tagged yet. Use step 3 to tag your main door, bedroom, stove, toilet and desk.','还没有标记房间。请用第 3 步标记大门、卧室、炉灶、厕所和书桌。')}</p>`}
+    <div class="two" style="margin-top:18px"><div><h3 class="hmh2">${t('Areas to watch','要注意的方位')}</h3>${wl}</div>${kc}</div>
+    ${ZHM?ex('图上的格子按「八卦切块法」，从中心点向外每 45° 一个方位，中间小圈为中宫。飞星按页面顶部所选日期的年、月计算，所以换日期会看到不同月份的飞星。','这些提醒结合了玄空飞星（年、月）、太岁、岁破、三煞和八宅个人吉凶方，属于简化的自助参考。较完整的玄空风水还要看房子的建造年份和精确坐向（宅运盘），这里没有计算。自动识别房间需要付费的 AI 服务，目前没有使用，以后可以考虑。'):ex('The grid uses the “pie” method: from the centre dot, each direction is a 45° slice, with a small circle for the centre palace (中宫). Stars follow the date at the top of the page, so changing the date shows other months.','These notes combine Flying Stars (year and month), Tai Sui, Year Breaker, Three Killings and your personal Eight Mansions directions. It is a simplified self-help reading. A full Xuan Kong reading also uses the year the building was completed and its exact facing degree (the natal house chart), which this does not calculate. Recognising rooms automatically would need a paid AI service, so it isn\'t used; it could be added later.')}
+  </div>`;
+  // image
+  const stage=$('hmStage');
+  if(!hmImgEl){hmImgEl=new Image();hmImgEl.alt='';hmImgEl.onload=()=>{hmW=hmImgEl.naturalWidth;hmH=hmImgEl.naturalHeight;renderHome(hmZh)};hmImgEl.src=homeImg}
+  stage.prepend(hmImgEl);
+  if(hmImgEl.complete&&hmImgEl.naturalWidth){hmW=hmImgEl.naturalWidth;hmH=hmImgEl.naturalHeight}
+  drawHome();
+  const svg=$('hmSvg');
+  const fr=e=>{const r=svg.getBoundingClientRect();return [Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))]};
+  svg.onpointerdown=e=>{if(hmMode!=='ctr')return;hmDrag=true;try{svg.setPointerCapture(e.pointerId)}catch(x){};[home.cx,home.cy]=fr(e);drawHome();e.preventDefault()};
+  svg.onpointermove=e=>{if(!hmDrag)return;[home.cx,home.cy]=fr(e);drawHome()};
+  svg.onpointerup=svg.onpointercancel=()=>{if(!hmDrag)return;hmDrag=false;saveHome();renderHome(hmZh)};
+  svg.onclick=e=>{
+    if(hmMode==='ctr')return;
+    if(hmMode&&RT[hmMode]){const [x,y]=fr(e);home.rooms.push({type:hmMode,x,y});hmFocus=home.rooms.length-1;hmMode='';saveHome();renderHome(hmZh);return}
+    const tg=e.target.closest('[data-ri]');if(tg){hmFocus=+tg.dataset.ri;renderHome(hmZh);const c=$('hmR'+hmFocus);if(c)c.scrollIntoView({behavior:'smooth',block:'nearest'})}
+  };
+  box.querySelectorAll('[data-view]').forEach(el=>el.onclick=()=>{home.view=el.dataset.view;saveHome();renderHome(hmZh)});
+  box.querySelectorAll('[data-mode]').forEach(el=>el.onclick=()=>{hmMode=hmMode===el.dataset.mode?'':el.dataset.mode;renderHome(hmZh);if(hmMode){const st=$('hmStage'),r=st.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)st.scrollIntoView({behavior:'smooth',block:r.height>innerHeight?'start':'center'})}});
+  box.querySelectorAll('[data-del]').forEach(el=>el.onclick=()=>{home.rooms.splice(+el.dataset.del,1);hmFocus=-1;saveHome();renderHome(hmZh)});
+  box.querySelectorAll('[data-rot]').forEach(el=>el.onclick=()=>{const v=+el.dataset.rot;home.up=v?((home.up+v)%360+360)%360:0;saveHome();renderHome(hmZh)});
+  const up=$('hmUp');up.oninput=()=>{home.up=+up.value;drawHome()};up.onchange=()=>{home.up=+up.value;saveHome();renderHome(hmZh)};
+  $('hmCmp').onclick=()=>startCompass();
+  if($('hmCmpUse'))$('hmCmpUse').onclick=()=>{if(cmpVal===null){compassMsg(t('No compass reading yet.','还没有读到指南针数据。'));return}home.up=cmpVal;stopCompass();saveHome();renderHome(hmZh)};
+  if($('hmCmpStop'))$('hmCmpStop').onclick=()=>{stopCompass();renderHome(hmZh)};
+  $('hmAuto').onclick=()=>{if(!hmImgEl||!hmW)return;[home.cx,home.cy]=autoCentre(hmImgEl);saveHome();renderHome(hmZh)};
+  $('hmFile').onchange=e=>{const fl=e.target.files&&e.target.files[0];if(fl)loadPlan(fl)};
+  $('hmClear').onclick=()=>{if(!hmDel){hmDel=true;renderHome(hmZh);setTimeout(()=>{if(hmDel){hmDel=false;renderHome(hmZh)}},4000);return}
+    hmDel=false;homeImg='';hmImgEl=null;hmW=hmH=0;hmMode='';hmFocus=-1;home=Object.assign(hmDefault(),{view:home.view,facing:home.facing});try{store&&store.removeItem(HIMG)}catch(e){};saveHome();renderHome(hmZh)};
+  bindHomeCommon();
+}
+function bindHomeCommon(){
+  const s=$('hmSex');if(s)s.onchange=()=>{hmSex=s.value;put('ts-sex',hmSex);renderHome(hmZh)};
+  const f=$('hmFace');if(f)f.onchange=()=>{home.facing=f.value;saveHome();renderHome(hmZh)};
+}
+
 const shift=n=>{cur=new Date(cur.getFullYear(),cur.getMonth(),cur.getDate()+n,12);render()};
 $('prev').onclick=()=>shift(-1);
 $('next').onclick=()=>shift(1);
@@ -9024,7 +9350,7 @@ $('lang').onclick=()=>{lang=ZHM?'en':'zh';ZHM=lang==='zh';put('ts-lang',lang);re
 $('pick').onchange=e=>{const v=e.target.value.split('-').map(Number);if(v.length===3&&v[0]){cur=new Date(v[0],v[1]-1,v[2],12);render()}};
 document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT')return;if(e.key==='ArrowLeft')shift(-1);if(e.key==='ArrowRight')shift(1)});
 let tx=null;document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
-document.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>70&&!e.target.closest('select,input,details'))shift(dx<0?1:-1)});
+document.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>70&&!e.target.closest('select,input,details,#home'))shift(dx<0?1:-1)});
 try{render()}catch(err){$('hero').textContent='Could not load the almanac library. Check your connection and reload. 无法载入通书资料，请检查网络后重试。'}
 }
 </script>
