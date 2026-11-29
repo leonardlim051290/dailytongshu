@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-title" content="Tong Shu">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-512.png">
-<link rel="icon" href="icon.svg">
+<link rel="icon" type="image/png" href="icon-192.png">
 <title>Daily Tong Shu</title>
 <meta name="theme-color" content="#a80f1c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,6 +37,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-s
 .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:end;margin-top:22px}
 .big{display:flex;gap:20px;align-items:flex-end}
 .dnum{font:900 clamp(96px,17vw,168px)/.82 "Noto Serif SC",serif;letter-spacing:-.03em}
+.cs{margin-left:auto;align-self:center;width:clamp(78px,12vw,128px);height:auto;border-radius:10px;border:2px solid rgba(255,255,255,.85);box-shadow:0 2px 0 rgba(0,0,0,.15)}
 .dmeta{padding-bottom:6px}
 .dmeta .wd{font-size:20px;font-weight:600}
 .dmeta .mo{font-size:16px;opacity:.85}
@@ -8905,7 +8906,7 @@ function render(){
   const pil=(lab,c,e)=>`<div class="pil"><div class="seal"><span class="zh">${esc(c[0])}</span><span class="zh">${esc(c[1])}</span></div>${ZHM?'':`<b>${esc(e)}</b>`}<small>${lab}</small></div>`;
   const festTag=zh.fest.map(f=>` · ${ZT(f,FEST[f])}`).join('');
   const jqTag=zh.jq?` · ${ZT(zh.jq,JQ[zh.jq])}${t(' today','')}`:'';
-  $('hero').innerHTML=`<div><div class="big"><div class="dnum">${d.getDate()}</div><div class="dmeta"><div class="wd">${t(WD[d.getDay()],'星期'+WDZ[d.getDay()])}${isToday?t(' · Today',' · 今天'):''}</div><div class="mo">${t(`${MO[d.getMonth()]} ${d.getFullYear()}`,`${d.getFullYear()}年${d.getMonth()+1}月`)}</div></div></div>
+  $('hero').innerHTML=`<div><div class="big"><div class="dnum">${d.getDate()}</div><div class="dmeta"><div class="wd">${t(WD[d.getDay()],'星期'+WDZ[d.getDay()])}${isToday?t(' · Today',' · 今天'):''}</div><div class="mo">${t(`${MO[d.getMonth()]} ${d.getFullYear()}`,`${d.getFullYear()}年${d.getMonth()+1}月`)}</div></div><img class="cs" src="caishen.jpg" alt="${t('God of Wealth (财神到)','财神到')}" width="322" height="357"></div>
     <div class="lunar"><span class="zh">农历${leap?'闰':''}${esc(zh.month)}月${esc(zh.day)}</span>${ZHM?'':`<span class="en">Lunar ${leap?'leap ':''}month ${Math.abs(zh.lm)}, day ${zh.ld}</span>`}</div>
     <span class="tag"><span class="zh">${esc(zh.y)}${esc(zh.sx)}年</span>${ZHM?'':` · Year of the ${esc(ZE[zh.sx]||zh.sx)}`}${jqTag}${festTag}</span></div>
     <div class="pillars">${pil(t('Year','年柱'),zh.y,en.y)}${pil(t('Month','月柱'),zh.m,en.m)}${pil(t('Day','日柱'),zh.d,en.d)}</div>`;
