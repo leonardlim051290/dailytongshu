@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -104,6 +104,7 @@ h2{font-size:24px;line-height:1.15;margin:0 0 4px;letter-spacing:-.01em}
 .rcard p{margin:4px 0 0;font-size:15px}
 .rcard .why{font-size:14px;opacity:.85}
 .birth{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:15px}
+.birth select{font:16px Inter,sans-serif;height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 6px}
 .birth input{font:16px Inter,sans-serif;height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 8px}
 .birth button{font:600 14px Inter,sans-serif;height:40px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;padding:0 12px;cursor:pointer}
 .fs{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
@@ -8750,13 +8751,13 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 let store=null;try{store=window.localStorage}catch(e){}
 const get=k=>{try{return store&&store.getItem(k)}catch(e){return null}};
 const put=(k,v)=>{try{store&&store.setItem(k,v)}catch(e){}};
-let lang=get('ts-lang')||((navigator.language||'').toLowerCase().startsWith('zh')?'zh':'en');
+let lang=get('ts-lang')||'zh';
 let ZHM=lang==='zh';
 const t=(en,zh)=>ZHM?zh:en;
 const ex=(...ps)=>`<details class="ex"><summary>${t('What does this mean?','这是什么意思？')}</summary>${ps.map(p=>`<p>${p}</p>`).join('')}</details>`;
 const pin=s=>String(s).replace(/([a-z])([A-Z])/g,'$1 $2');
 let cur=new Date();cur.setHours(12,0,0,0);
-let birth=get('ts-birth')||'';
+let birth=get('ts-birth')||'';let editing=false;
 
 const OFFICERS={
  建:['Establish','Good for starting plans, meetings and travel. Avoid digging and burials.','宜开始计划、会面、出行；忌动土、安葬。',1],
@@ -8869,7 +8870,11 @@ function renderRate(zh,o,gGood){
   const exG=ZHM?ex('给所有人的当日总评，综合两项：值星（吉、平、凶）和黄道黑道（黄道吉、黑道凶）。','若遇岁破日（日支冲年支）再减一分。两项皆吉为吉日，一吉一凶为平日，两项皆凶为凶日。',`今天：${esc(zh.off)}日为${oV>0?'吉':oV<0?'凶':'平'}，且为${gGood?'黄道':'黑道'}日${suiPo?'，又逢岁破':''}。`):ex('A quick summary of the day for everyone. It adds up two things: the day officer (good, neutral or bad) and the belt (Yellow Belt is lucky, Black Belt is unlucky).','A Year Breaker day, when the day animal clashes the year animal, counts against it too. Two lucky signs make a Good day, one of each makes a Mixed day, and two unlucky signs make a Poor day.',`Today: the ${esc(o[0])} officer is ${oV>0?'favourable':oV<0?'unfavourable':'neutral'} and it is a ${gGood?'Yellow':'Black'} Belt day${suiPo?', and it is a Year Breaker day':''}.`);
   let html=`<div class="rcard ${cls}"><div class="badge">${ch}</div><div><h3>${t('Today in general','今日总评')}</h3><strong>${lab}</strong><p class="why">${esc(why.join(' · '))}</p>${exG}</div></div>`;
   const b=birthInfo();
-  if(!b){html+=`<div class="rcard"><div class="badge zh" style="color:var(--mute)">我</div><div><h3>${t('For you','个人运势')}</h3><strong>${t('Add your birth date','输入您的出生日期')}</strong><p class="why">${t('Rates each day against your zodiac and Day Master. Saved only on this device.','按您的生肖与日主评每天吉凶。只保存在本设备上。')}</p><div class="birth"><input type="date" id="bd" aria-label="${t('Your birth date','出生日期')}"><button id="bdSave">${t('Save','保存')}</button></div>${ZHM?ex('一天可能对大家是吉日，对您却不利，反之亦然。从出生日期可得出您的生肖与日主（出生当天的天干五行），风水视之为「自己」。','资料不会离开本设备，只保存在这个浏览器里。'):ex('A day can be good in general but bad for you, or the other way round. Your birth date gives your zodiac animal and your Day Master, the element of the day you were born, which feng shui treats as your "self".','Nothing leaves this device: the date is stored only in this browser.')}</div></div>`}
+  if(!b||editing){
+    const [py,pm,pd]=(birth||'1980-01-01').split('-').map(Number),yNow=new Date().getFullYear();
+    const opt=(a,b2,sel,f)=>{let h='';for(let i=a;i<=b2;i++)h+=`<option value="${i}"${i===sel?' selected':''}>${f(i)}</option>`;return h};
+    const ys=`<select id="bdY" aria-label="${t('Year','年')}">${opt(1920,yNow,py,i=>t(i,i+'年'))}</select>`,ms=`<select id="bdM" aria-label="${t('Month','月')}">${opt(1,12,pm,i=>t(MO[i-1].slice(0,3),i+'月'))}</select>`,dsel=`<select id="bdD" aria-label="${t('Day','日')}">${opt(1,31,pd,i=>t(i,i+'日'))}</select>`;
+    html+=`<div class="rcard"><div class="badge zh" style="color:var(--mute)">我</div><div><h3>${t('For you','个人运势')}</h3><strong>${t('Add your birth date','输入您的出生日期')}</strong><p class="why">${t('Pick your birth date, then tap Save. It is kept only on this device.','选好出生的年、月、日，再按「保存」。只保存在本设备上。')}</p><div class="birth">${ZHM?ys+ms+dsel:dsel+ms+ys}<button id="bdSave">${t('Save','保存')}</button>${editing?`<button id="bdCancel">${t('Cancel','取消')}</button>`:''}</div><p class="why" id="bdMsg" role="status"></p>${ZHM?ex('一天可能对大家是吉日，对您却不利，反之亦然。从出生日期可得出您的生肖与日主（出生当天的天干五行），风水视之为「自己」。','资料不会离开本设备，只保存在这个浏览器里。'):ex('A day can be good in general but bad for you, or the other way round. Your birth date gives your zodiac animal and your Day Master, the element of the day you were born, which feng shui treats as your "self".','Nothing leaves this device: the date is stored only in this browser.')}</div></div>`}
   else{
     let p=0;const r=[];const a=b.zhi,dz=zh.dZhi,an=Z(b.sx);
     if(Math.abs(BR.indexOf(a)-BR.indexOf(dz))===6){p-=3;r.push(t(`day clashes your ${an}`,`日冲您的生肖${an}`))}
@@ -8885,10 +8890,12 @@ function renderRate(zh,o,gGood){
     else{r.push(t(`${day} day drains your ${me} self a little`,`${E(day)}日稍泄您的${E(me)}日主`))}
     p+=g>0?1:g<0?-1:0;
     const pc=p>=2?'r2':p>=0?'r1':'r0',pl=p>=2?t('Good for you','对您吉'):p>=0?t('Average for you','对您平'):t('Be careful today','今天宜小心');
-    html+=`<div class="rcard ${pc}"><div class="badge">${p>=2?'吉':p>=0?'平':'凶'}</div><div><h3>${t(`For you · ${esc(ZE[b.sx])} · Day Master <span class="zh">${esc(b.dm)}</span> ${esc(me)}`,`个人运势 · 属${esc(b.sx)} · 日主${esc(b.dm)}${E(me)}`)}</h3><strong>${pl}</strong><p class="why">${esc(r.join(' · '))}</p><div class="birth"><span>${t('Born','出生')} ${esc(birth)}</span><button id="bdClear">${t('Remove','删除')}</button></div>${ZHM?ex('生肖与日支：相冲（如鼠与马）是最凶的信号，相害较轻；六合、三合是友好的组合，算吉。','日主与当日五行：同五行或生您的五行为助力；您所克的五行为财；克您的五行带来压力；您所生的五行会稍微消耗您。','再加上当日总评，得出：对您吉、对您平、今天宜小心。'):ex('Your animal vs the day animal: a clash (opposite animals, e.g. Rat and Horse) is the strongest bad sign. Harm (害) is a milder bad sign. Six harmony and three harmony are friendly pairs and count as good.','Your Day Master vs the day element: a day of your own element, or the element that feeds yours, supports you. A day of the element yours controls brings wealth. A day of the element that controls yours brings pressure. A day of the element yours feeds tires you a little.','The general day rating is added on top. That makes Good for you, Average for you or Be careful today.')}</div></div>`}
+    html+=`<div class="rcard ${pc}"><div class="badge">${p>=2?'吉':p>=0?'平':'凶'}</div><div><h3>${t(`For you · ${esc(ZE[b.sx])} · Day Master <span class="zh">${esc(b.dm)}</span> ${esc(me)}`,`个人运势 · 属${esc(b.sx)} · 日主${esc(b.dm)}${E(me)}`)}</h3><strong>${pl}</strong><p class="why">${esc(r.join(' · '))}</p><div class="birth"><span>${t('Saved: born','已保存：出生日期')} ${esc(birth)}</span><button id="bdEdit">${t('Change','修改')}</button><button id="bdClear">${t('Remove','删除')}</button></div>${ZHM?ex('生肖与日支：相冲（如鼠与马）是最凶的信号，相害较轻；六合、三合是友好的组合，算吉。','日主与当日五行：同五行或生您的五行为助力；您所克的五行为财；克您的五行带来压力；您所生的五行会稍微消耗您。','再加上当日总评，得出：对您吉、对您平、今天宜小心。'):ex('Your animal vs the day animal: a clash (opposite animals, e.g. Rat and Horse) is the strongest bad sign. Harm (害) is a milder bad sign. Six harmony and three harmony are friendly pairs and count as good.','Your Day Master vs the day element: a day of your own element, or the element that feeds yours, supports you. A day of the element yours controls brings wealth. A day of the element that controls yours brings pressure. A day of the element yours feeds tires you a little.','The general day rating is added on top. That makes Good for you, Average for you or Be careful today.')}</div></div>`}
   $('rate').innerHTML=html;
-  if($('bdSave'))$('bdSave').onclick=()=>{const v=$('bd').value;if(v){birth=v;put('ts-birth',v);render()}};
-  if($('bdClear'))$('bdClear').onclick=()=>{birth='';try{store&&store.removeItem('ts-birth')}catch(e){};render()};
+  if($('bdSave'))$('bdSave').onclick=()=>{const y=+$('bdY').value,m=+$('bdM').value,dd=+$('bdD').value;const dt=new Date(y,m-1,dd);if(dt.getMonth()!==m-1){$('bdMsg').textContent=t('That date does not exist. Please check the day.','这个日期不存在，请检查日子。');return}birth=`${y}-${String(m).padStart(2,'0')}-${String(dd).padStart(2,'0')}`;put('ts-birth',birth);editing=false;render()};
+  if($('bdCancel'))$('bdCancel').onclick=()=>{editing=false;render()};
+  if($('bdEdit'))$('bdEdit').onclick=()=>{editing=true;render()};
+  if($('bdClear'))$('bdClear').onclick=()=>{birth='';editing=false;try{store&&store.removeItem('ts-birth')}catch(e){};render()};
 }
 function renderFS(zh){
   const yc=chart(zh.yStar),mc=chart(zh.mStar);
