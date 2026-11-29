@@ -142,11 +142,12 @@ h2{font-size:24px;line-height:1.15;margin:0 0 4px;letter-spacing:-.01em}
 <section class="band sheet">
   <div class="wrap">
     <div class="nav">
-      <button id="prev" aria-label="Previous day">‹<span class="bt"> Prev</span></button>
+      <button id="prev" aria-label="Previous day">‹<span class="bt" data-zh=" 前一天"> Prev</span></button>
       <input type="date" id="pick" aria-label="Pick a date">
-      <button id="today">Today</button>
+      <button id="today" data-zh="今天">Today</button>
       <span class="sp"></span>
-      <button id="next" aria-label="Next day"><span class="bt">Next </span>›</button>
+      <button id="lang" aria-label="Switch language">中文</button>
+      <button id="next" aria-label="Next day"><span class="bt" data-zh="后一天 ">Next </span>›</button>
     </div>
     <div class="hero" id="hero"></div>
   </div>
@@ -162,20 +163,20 @@ h2{font-size:24px;line-height:1.15;margin:0 0 4px;letter-spacing:-.01em}
 
 <section class="band" style="padding-top:0">
   <div class="wrap">
-    <h2 id="hTitle">Lucky hours</h2>
-    <p class="sub">The 12 double-hours of the day. Red hours are auspicious (黄道), grey are not. Each hour also clashes one animal.</p>
-    <details class="ex" style="margin:-6px 0 14px"><summary>What does this mean?</summary><p>Chinese time splits the day into 12 two-hour blocks, each named after an animal. Each block is ruled by one of the 12 deities. Yellow Belt deities make the hour lucky (red), and Black Belt ones make it unlucky (grey).</p><p>If you must do something important on a so-so day, choose a red hour, ideally one that does not clash your own animal. The gold outline marks the hour you are in now.</p></details>
+    <h2 id="hTitle"></h2>
+    <p class="sub" data-zh="一天分为十二个时辰。红色为黄道吉时，灰色为黑道凶时。每个时辰也各冲一个生肖。">The 12 double-hours of the day. Red hours are auspicious (黄道), grey are not. Each hour also clashes one animal.</p>
+    <details class="ex" style="margin:-6px 0 14px"><summary data-zh="这是什么意思？">What does this mean?</summary><p data-zh="中国传统计时把一天分为十二个时辰，每个时辰两小时，以十二地支命名。每个时辰由十二神之一当值：黄道神当值为吉时（红色），黑道神当值为凶时（灰色）。">Chinese time splits the day into 12 two-hour blocks, each named after an animal. Each block is ruled by one of the 12 deities. Yellow Belt deities make the hour lucky (red), and Black Belt ones make it unlucky (grey).</p><p data-zh="如果必须在普通的日子办要事，可选红色吉时，最好是不冲自己生肖的时辰。金色框是现在所处的时辰。">If you must do something important on a so-so day, choose a red hour, ideally one that does not clash your own animal. The gold outline marks the hour you are in now.</p></details>
     <div class="hours" id="hours"></div>
   </div>
 </section>
 
 <section class="band" style="padding-top:0">
   <div class="wrap">
-    <h2 id="fsTitle">Feng shui for your home</h2>
-    <p class="sub">Where this year's and this month's Flying Stars sit in your home, and which directions to leave alone. South is at the top, as on a feng shui chart.</p>
+    <h2 data-zh="家居风水">Feng shui for your home</h2>
+    <p class="sub" data-zh="今年与本月的飞星在家中各方位的分布，以及应避开的方位。按风水图惯例，南方在上。">Where this year's and this month's Flying Stars sit in your home, and which directions to leave alone. South is at the top, as on a feng shui chart.</p>
     <div class="fs">
-      <div><div class="lo" id="lo"></div><p class="note">Big number: this year's star. Small: this month's. Daily star: <b id="dstar"></b></p>
-      <details class="ex"><summary>What does this mean?</summary><p>Flying Stars (玄空飞星) is a feng shui method that moves nine "stars", or energies, around the eight directions of a home and its centre each year and each month. Stand in the middle of your home with a compass to find each area.</p><p>Red squares hold helpful stars: 1 career, 4 study, 6 mentors, 8 wealth, and 9 joy (the strongest star in the current Period 9, 2024 to 2043). Grey squares hold troublesome ones: 2 illness, 3 arguments, 5 misfortune, 7 loss.</p><p>Common practice is to use and brighten the good areas, and keep the bad ones calm: no renovation, little noise, and often metal objects for the 2 and 5. Where the year and month star are both bad, take extra care.</p></details></div>
+      <div><div class="lo" id="lo"></div><p class="note"><span data-zh="大数字：年飞星。小数字：月飞星。日飞星：">Big number: this year's star. Small: this month's. Daily star:</span> <b id="dstar"></b></p>
+      <details class="ex"><summary data-zh="这是什么意思？">What does this mean?</summary><p data-zh="玄空飞星是一种风水方法：九颗星（九种气）每年、每月在住宅的八个方位与中宫之间飞移。站在家的中心，用指南针即可找到各方位。">Flying Stars (玄空飞星) is a feng shui method that moves nine "stars", or energies, around the eight directions of a home and its centre each year and each month. Stand in the middle of your home with a compass to find each area.</p><p data-zh="红色格为吉星：一白事业、四绿文昌、六白贵人、八白财星、九紫喜庆（当今九运，2024至2043年最旺之星）。灰色格为凶星：二黑病符、三碧是非、五黄灾煞、七赤破财。">Red squares hold helpful stars: 1 career, 4 study, 6 mentors, 8 wealth, and 9 joy (the strongest star in the current Period 9, 2024 to 2043). Grey squares hold troublesome ones: 2 illness, 3 arguments, 5 misfortune, 7 loss.</p><p data-zh="一般做法是多用、催旺吉方；凶方宜静：不装修、少噪音，二黑与五黄位常放金属物化解。年星与月星同为凶星的方位要特别小心。">Common practice is to use and brighten the good areas, and keep the bad ones calm: no renovation, little noise, and often metal objects for the 2 and 5. Where the year and month star are both bad, take extra care.</p></details></div>
       <div class="avoid" id="avoid"></div>
     </div>
   </div>
@@ -184,19 +185,19 @@ h2{font-size:24px;line-height:1.15;margin:0 0 4px;letter-spacing:-.01em}
 <section class="band" style="padding-top:0">
   <div class="wrap">
     <div class="two">
-      <div><h2>Coming up</h2><p class="sub">Solar terms and Chinese festivals in the next 60 days.</p><details class="ex" style="margin:-6px 0 10px"><summary>What does this mean?</summary><p>The 24 solar terms (节气) split the sun's year into roughly 15-day seasons. The Chinese almanac uses them, not the lunar months, to change the month pillar, and the year changes at Start of Spring (立春). Festivals follow the lunar calendar.</p></details><div id="coming"></div></div>
-      <div><h2>Lucky colours and numbers</h2><p class="sub" id="lcSub"></p><div id="lucky"></div></div>
+      <div><h2 data-zh="即将到来">Coming up</h2><p class="sub" data-zh="未来60天内的节气与传统节日。">Solar terms and Chinese festivals in the next 60 days.</p><details class="ex" style="margin:-6px 0 10px"><summary data-zh="这是什么意思？">What does this mean?</summary><p data-zh="二十四节气按太阳运行把一年分为约15天一段。通书以节气（而非农历月）换月柱，并以立春换年。传统节日则按农历计算。">The 24 solar terms (节气) split the sun's year into roughly 15-day seasons. The Chinese almanac uses them, not the lunar months, to change the month pillar, and the year changes at Start of Spring (立春). Festivals follow the lunar calendar.</p></details><div id="coming"></div></div>
+      <div><h2 data-zh="幸运颜色与数字">Lucky colours and numbers</h2><p class="sub" id="lcSub"></p><div id="lucky"></div></div>
     </div>
   </div>
 </section>
 
 <section class="band" style="padding-top:0">
   <div class="wrap">
-    <h2>More from the almanac</h2>
-    <p class="sub">Supporting details most printed Tong Shu carry for the day.</p>
-    <details class="ex" style="margin:-6px 0 12px"><summary>What does this mean?</summary><p>God of Wealth, Joy and Fortune: the directions of these good deities today. Face or walk towards them for business, happy events or blessings.</p><p>Day element (纳音) is the sound element of the day pillar. The lunar mansion (宿) is one of 28 star groups, each marked good or bad. Lucky and evil stars are minor spirits the almanac uses to build the 宜/忌 lists. Peng Zu taboos are two old sayings about what not to do on the day's stem and branch.</p></details>
+    <h2 data-zh="更多通书资料">More from the almanac</h2>
+    <p class="sub" data-zh="大多数印刷版通书每天都会列出的辅助资料。">Supporting details most printed Tong Shu carry for the day.</p>
+    <details class="ex" style="margin:-6px 0 12px"><summary data-zh="这是什么意思？">What does this mean?</summary><p data-zh="财神、喜神、福神：这三位吉神今天所在的方位。谈生意、办喜事或求福时，可面向或朝该方向出行。">God of Wealth, Joy and Fortune: the directions of these good deities today. Face or walk towards them for business, happy events or blessings.</p><p data-zh="纳音是日柱的五行纳音。二十八宿是二十八组星宿，各有吉凶。吉神与凶煞是通书用来推算宜忌的神煞。彭祖百忌是关于当日天干地支禁忌的两句古语。">Day element (纳音) is the sound element of the day pillar. The lunar mansion (宿) is one of 28 star groups, each marked good or bad. Lucky and evil stars are minor spirits the almanac uses to build the 宜/忌 lists. Peng Zu taboos are two old sayings about what not to do on the day's stem and branch.</p></details>
     <div class="more" id="more"></div>
-    <p class="foot">Calculated on your device with the open-source lunar-javascript library (6tail, MIT licence). The year and month pillars change at the solar terms (立春 and each 节), as the Tong Shu does. The 子 hour runs 23:00 to 00:59 and is shown as the first hour of the day. Times are your device's local time. Flying Stars use the Xuan Kong method (year star changes at 立春, month star at each 节). The personal rating, lucky colours and numbers are simplified Five Element and zodiac rules, a common modern practice rather than part of the classic Tong Shu. Your birth date is saved only on this device and never sent anywhere.</p>
+    <p class="foot" data-zh="所有资料在您的设备上用开源 lunar-javascript 库（6tail，MIT 许可）计算。年柱与月柱按节气（立春及各节）更换，与通书一致。子时为 23:00 至 00:59，作为一天的第一个时辰显示。时间为您设备的当地时间。飞星采用玄空法（年星于立春换，月星于各节换）。个人运势、幸运颜色与数字采用简化的五行与生肖规则，属现代常见做法，并非传统通书内容。您的出生日期只保存在本设备上，不会上传。">Calculated on your device with the open-source lunar-javascript library (6tail, MIT licence). The year and month pillars change at the solar terms (立春 and each 节), as the Tong Shu does. The 子 hour runs 23:00 to 00:59 and is shown as the first hour of the day. Times are your device's local time. Flying Stars use the Xuan Kong method (year star changes at 立春, month star at each 节). The personal rating, lucky colours and numbers are simplified Five Element and zodiac rules, a common modern practice rather than part of the classic Tong Shu. Your birth date is saved only on this device and never sent anywhere.</p>
   </div>
 </section>
 
@@ -8744,141 +8745,184 @@ h2{font-size:24px;line-height:1.15;margin:0 0 4px;letter-spacing:-.01em}
 </script>
 <script>
 {
-const OFFICERS={建:['Establish','Good for starting plans, meetings and travel. Avoid digging and burials.',1],除:['Remove','Good for cleaning, medical care and clearing out the old.',1],满:['Full','Good for celebrations, collecting and filling stores. Avoid lawsuits.',1],平:['Balance','An ordinary, even day. Fine for repairs and routine work.',0],定:['Stable','Good for agreements, engagements and settling matters.',1],执:['Initiate','Good for building and planting. Avoid moving house and travel.',0],破:['Destruction','A day of breaking. Only demolition and ending things.',-1],危:['Danger','Take care. Small, careful acts and worship only.',-1],成:['Success','One of the best days. Good for most important events.',1],收:['Receive','Good for collecting debts, harvest and buying.',0],开:['Open','Good for openings, starting work and new ventures.',1],闭:['Close','Good for closing, saving and burial. Avoid openings.',-1]};
-const ZOD=[['鼠','Rat'],['牛','Ox'],['虎','Tiger'],['兔','Rabbit'],['龙','Dragon'],['蛇','Snake'],['马','Horse'],['羊','Goat'],['猴','Monkey'],['鸡','Rooster'],['狗','Dog'],['猪','Pig']];
-const ZE=Object.fromEntries(ZOD);
-const DIRS={东:'East',南:'South',西:'West',北:'North',东北:'Northeast',东南:'Southeast',西南:'Southwest',西北:'Northwest',中:'Centre'};
-const WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-const MO=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ex=(...ps)=>`<details class="ex"><summary>What does this mean?</summary>${ps.map(t=>`<p>${t}</p>`).join('')}</details>`;
-const pin=s=>String(s).replace(/([a-z])([A-Z])/g,'$1 $2');
 let store=null;try{store=window.localStorage}catch(e){}
 const get=k=>{try{return store&&store.getItem(k)}catch(e){return null}};
 const put=(k,v)=>{try{store&&store.setItem(k,v)}catch(e){}};
+let lang=get('ts-lang')||((navigator.language||'').toLowerCase().startsWith('zh')?'zh':'en');
+let ZHM=lang==='zh';
+const t=(en,zh)=>ZHM?zh:en;
+const ex=(...ps)=>`<details class="ex"><summary>${t('What does this mean?','这是什么意思？')}</summary>${ps.map(p=>`<p>${p}</p>`).join('')}</details>`;
+const pin=s=>String(s).replace(/([a-z])([A-Z])/g,'$1 $2');
 let cur=new Date();cur.setHours(12,0,0,0);
 let birth=get('ts-birth')||'';
+
+const OFFICERS={
+ 建:['Establish','Good for starting plans, meetings and travel. Avoid digging and burials.','宜开始计划、会面、出行；忌动土、安葬。',1],
+ 除:['Remove','Good for cleaning, medical care and clearing out the old.','宜清洁、求医、除旧。',1],
+ 满:['Full','Good for celebrations, collecting and filling stores. Avoid lawsuits.','宜庆祝、收纳、储藏；忌诉讼。',1],
+ 平:['Balance','An ordinary, even day. Fine for repairs and routine work.','平常之日，宜修缮及日常事务。',0],
+ 定:['Stable','Good for agreements, engagements and settling matters.','宜签约、订婚、定事。',1],
+ 执:['Initiate','Good for building and planting. Avoid moving house and travel.','宜建造、种植；忌搬家、出行。',0],
+ 破:['Destruction','A day of breaking. Only demolition and ending things.','破坏之日，只宜拆卸及结束事务。',-1],
+ 危:['Danger','Take care. Small, careful acts and worship only.','凡事小心，只宜小事及祭拜。',-1],
+ 成:['Success','One of the best days. Good for most important events.','上吉之日，宜办大多数要事。',1],
+ 收:['Receive','Good for collecting debts, harvest and buying.','宜收账、收获、购物。',0],
+ 开:['Open','Good for openings, starting work and new ventures.','宜开业、开工、开创新事。',1],
+ 闭:['Close','Good for closing, saving and burial. Avoid openings.','宜收尾、储蓄、安葬；忌开业。',-1]};
+const ZOD=[['鼠','Rat'],['牛','Ox'],['虎','Tiger'],['兔','Rabbit'],['龙','Dragon'],['蛇','Snake'],['马','Horse'],['羊','Goat'],['猴','Monkey'],['鸡','Rooster'],['狗','Dog'],['猪','Pig']];
+const ZE=Object.fromEntries(ZOD);
+const Z=c=>t(ZE[c]||c,c);
+const DIRS={东:'East',南:'South',西:'West',北:'North',东北:'Northeast',东南:'Southeast',西南:'Southwest',西北:'Northwest',中:'Centre'};
+const WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],WDZ='日一二三四五六';
+const MO=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const BR='子丑寅卯辰巳午未申酉戌亥',BZ='鼠牛虎兔龙蛇马羊猴鸡狗猪';
-const zIdx=z=>BZ.indexOf(z);
 const SIX=['子丑','寅亥','卯戌','辰酉','巳申','午未'],HARM=['子未','丑午','寅巳','卯辰','申亥','酉戌'],TRI=['申子辰','亥卯未','寅午戌','巳酉丑'];
 const pair=(L,a,b)=>L.some(x=>x.includes(a)&&x.includes(b)&&a!==b);
 const STEM_EL={甲:'Wood',乙:'Wood',丙:'Fire',丁:'Fire',戊:'Earth',己:'Earth',庚:'Metal',辛:'Metal',壬:'Water',癸:'Water'};
 const EL_ZH={Wood:'木',Fire:'火',Earth:'土',Metal:'金',Water:'水'};
+const E=e=>t(e,EL_ZH[e]);
 const GEN={Wood:'Fire',Fire:'Earth',Earth:'Metal',Metal:'Water',Water:'Wood'},CTL={Wood:'Earth',Earth:'Water',Water:'Fire',Fire:'Metal',Metal:'Wood'};
-const EL_COL={Wood:[['Green','#2e8b57'],['Teal','#2a9d8f']],Fire:[['Red','#c8102e'],['Purple','#7b3fa0']],Earth:[['Yellow','#e0b020'],['Brown','#8b5a2b']],Metal:[['White','#ffffff'],['Gold','#d4a54a']],Water:[['Black','#1a1a1a'],['Blue','#1f5fbf']]};
+const EL_COL={Wood:[['Green','绿色','#2e8b57'],['Teal','青色','#2a9d8f']],Fire:[['Red','红色','#c8102e'],['Purple','紫色','#7b3fa0']],Earth:[['Yellow','黄色','#e0b020'],['Brown','棕色','#8b5a2b']],Metal:[['White','白色','#ffffff'],['Gold','金色','#d4a54a']],Water:[['Black','黑色','#1a1a1a'],['Blue','蓝色','#1f5fbf']]};
 const EL_NUM={Water:[1,6],Fire:[2,7],Wood:[3,8],Metal:[4,9],Earth:[5,0]};
-const STAR={1:['一白','White 1','career and new chances',1],2:['二黑','Black 2','illness, keep it quiet',0],3:['三碧','Jade 3','arguments and gossip',0],4:['四绿','Green 4','study and romance',1],5:['五黄','Yellow 5','misfortune, no renovation',0],6:['六白','White 6','authority and mentors',1],7:['七赤','Red 7','loss and theft',0],8:['八白','White 8','steady wealth',1],9:['九紫','Purple 9','joy, the ruling star of Period 9',1]};
+const STAR={1:['一白','White 1','career and new chances','事业、新机会',1],2:['二黑','Black 2','illness, keep it quiet','病符，宜静',0],3:['三碧','Jade 3','arguments and gossip','口舌是非',0],4:['四绿','Green 4','study and romance','文昌、桃花',1],5:['五黄','Yellow 5','misfortune, no renovation','灾煞，忌动土',0],6:['六白','White 6','authority and mentors','权贵、贵人',1],7:['七赤','Red 7','loss and theft','破财、盗贼',0],8:['八白','White 8','steady wealth','正财',1],9:['九紫','Purple 9','joy, the ruling star of Period 9','喜庆，九运当旺',1]};
 const FLY=['C','NW','W','NE','S','N','SW','E','SE'],GRID=['SE','S','SW','E','C','W','NE','N','NW'];
-const DN={C:['Centre','中'],N:['North','北'],S:['South','南'],E:['East','东'],W:['West','西'],NE:['Northeast','东北'],NW:['Northwest','西北'],SE:['Southeast','东南'],SW:['Southwest','西南']};
+const DN={C:['Centre','中宫'],N:['North','北'],S:['South','南'],E:['East','东'],W:['West','西'],NE:['Northeast','东北'],NW:['Northwest','西北'],SE:['Southeast','东南'],SW:['Southwest','西南']};
 const BR_DIR=['N','NE','NE','E','SE','SE','S','SW','SW','W','NW','NW'];
 const SANSHA={申:'S',子:'S',辰:'S',寅:'N',午:'N',戌:'N',亥:'W',卯:'W',未:'W',巳:'E',酉:'E',丑:'E'};
 const chart=c=>{const o={};FLY.forEach((p,i)=>o[p]=((c-1+i)%9)+1);return o};
 const where=(ch,n)=>Object.keys(ch).find(k=>ch[k]===n);
 const FEST={春节:'Chinese New Year',元宵节:'Lantern Festival',龙头节:'Dragon Raises Its Head',端午节:'Dragon Boat Festival',七夕节:'Qixi (Chinese Valentine\'s)',中元节:'Hungry Ghost Festival',中秋节:'Mid-Autumn Festival',重阳节:'Double Ninth Festival',腊八节:'Laba Festival',除夕:'Chinese New Year\'s Eve',下元节:'Xia Yuan Festival',上巳节:'Shangsi Festival'};
 const JQ={立春:'Start of Spring',雨水:'Rain Water',惊蛰:'Awakening of Insects',春分:'Spring Equinox',清明:'Qingming',谷雨:'Grain Rain',立夏:'Start of Summer',小满:'Grain Buds',芒种:'Grain in Ear',夏至:'Summer Solstice',小暑:'Minor Heat',大暑:'Major Heat',立秋:'Start of Autumn',处暑:'End of Heat',白露:'White Dew',秋分:'Autumn Equinox',寒露:'Cold Dew',霜降:'Frost Descent',立冬:'Start of Winter',小雪:'Light Snow',大雪:'Heavy Snow',冬至:'Winter Solstice',小寒:'Minor Cold',大寒:'Major Cold'};
+const EN_FIX={扫舍:'House cleaning',除服:'End mourning',成服:'Begin mourning',启钻:'Exhume remains',入殓:'Encoffin',馀事勿取:'Nothing else'};
+// zh term with English beside it in EN mode; zh term alone in ZH mode
+const ZT=(zh,en)=>`<span class="zh">${esc(zh)}</span>${!ZHM&&en&&en!==zh?' '+esc(en):''}`;
+const D=k=>ZHM?`<b class="zh">${DN[k][1]}</b>`:`<b>${DN[k][0]}</b> <span class="zh">${DN[k][1]}</span>`;
+const DZ=c=>ZHM?`<b class="zh">${esc(c)}</b>`:`<b>${esc(DIRS[c]||c)}</b> <span class="zh">${esc(c)}</span>`;
 function birthInfo(){if(!/^\d{4}-\d{2}-\d{2}$/.test(birth))return null;const [y,m,d]=birth.split('-').map(Number);const l=Solar.fromYmdHms(y,m,d,12,0,0).getLunar();return {zhi:l.getYearZhiExact(),sx:l.getYearShengXiaoExact(),dm:l.getDayGan()}}
 
 function read(d){
   const s=Solar.fromYmdHms(d.getFullYear(),d.getMonth()+1,d.getDate(),12,0,0);
   I18n.setLanguage('chs');
   const l=s.getLunar();
-  const zh={y:l.getYearInGanZhiExact(),m:l.getMonthInGanZhiExact(),d:l.getDayInGanZhi(),month:l.getMonthInChinese(),day:l.getDayInChinese(),sx:l.getYearShengXiaoExact(),yi:l.getDayYi(),ji:l.getDayJi(),off:l.getZhiXing(),god:l.getDayTianShen(),godType:l.getDayTianShenType(),godLuck:l.getDayTianShenLuck(),chong:l.getDayChongShengXiao(),chongGZ:l.getDayChongGan()+l.getDayChong(),sha:l.getDaySha(),times:l.getTimes().slice(0,12).map(t=>({gz:t.getGanZhi(),zhi:t.getZhi(),luck:t.getTianShenLuck(),god:t.getTianShen(),ch:t.getChongShengXiao(),min:t.getMinHm(),max:t.getMaxHm()})),jishen:l.getDayJiShen(),xiong:l.getDayXiongSha(),pz:[l.getPengZuGan(),l.getPengZuZhi()],nayin:l.getDayNaYin(),xiu:l.getXiu()+l.getZheng()+l.getAnimal(),xiuLuck:l.getXiuLuck(),xi:l.getDayPositionXiDesc(),cai:l.getDayPositionCaiDesc(),fu:l.getDayPositionFuDesc(),jq:l.getJieQi(),prevJq:l.getPrevJieQi(true).getName(),nextJq:l.getNextJieQi(true),star:l.getDayNineStar().toString(),yStar:l.getYearNineStar().getIndex()+1,mStar:l.getMonthNineStar().getIndex()+1,dStar:l.getDayNineStar().getIndex()+1,yZhi:l.getYearZhiExact(),dGan:l.getDayGan(),dZhi:l.getDayZhi(),fest:l.getFestivals(),lm:l.getMonth(),ld:l.getDay()};
+  const zh={y:l.getYearInGanZhiExact(),m:l.getMonthInGanZhiExact(),d:l.getDayInGanZhi(),month:l.getMonthInChinese(),day:l.getDayInChinese(),sx:l.getYearShengXiaoExact(),yi:l.getDayYi(),ji:l.getDayJi(),off:l.getZhiXing(),god:l.getDayTianShen(),godType:l.getDayTianShenType(),godLuck:l.getDayTianShenLuck(),chong:l.getDayChongShengXiao(),chongGZ:l.getDayChongGan()+l.getDayChong(),sha:l.getDaySha(),times:l.getTimes().slice(0,12).map(x=>({gz:x.getGanZhi(),zhi:x.getZhi(),luck:x.getTianShenLuck(),god:x.getTianShen(),ch:x.getChongShengXiao(),min:x.getMinHm(),max:x.getMaxHm()})),jishen:l.getDayJiShen(),xiong:l.getDayXiongSha(),pz:[l.getPengZuGan(),l.getPengZuZhi()],nayin:l.getDayNaYin(),xiu:l.getXiu()+l.getZheng()+l.getAnimal(),xiuLuck:l.getXiuLuck(),xi:l.getDayPositionXiDesc(),cai:l.getDayPositionCaiDesc(),fu:l.getDayPositionFuDesc(),jq:l.getJieQi(),prevJq:l.getPrevJieQi(true).getName(),nextJq:l.getNextJieQi(true),star:l.getDayNineStar().toString(),yStar:l.getYearNineStar().getIndex()+1,mStar:l.getMonthNineStar().getIndex()+1,dStar:l.getDayNineStar().getIndex()+1,yZhi:l.getYearZhiExact(),dGan:l.getDayGan(),dZhi:l.getDayZhi(),fest:l.getFestivals(),lm:l.getMonth(),ld:l.getDay()};
   I18n.setLanguage('en');
   const e=s.getLunar();
-  const en={y:pin(e.getYearInGanZhiExact()),m:pin(e.getMonthInGanZhiExact()),d:pin(e.getDayInGanZhi()),yi:e.getDayYi(),ji:e.getDayJi(),god:e.getDayTianShen(),nayin:pin(e.getDayNaYin()),xiu:e.getXiu(),prevJq:e.getPrevJieQi(true).getName(),nextJq:e.getNextJieQi(true).getName()};
+  const en={y:pin(e.getYearInGanZhiExact()),m:pin(e.getMonthInGanZhiExact()),d:pin(e.getDayInGanZhi()),yi:e.getDayYi(),ji:e.getDayJi(),god:e.getDayTianShen(),nayin:pin(e.getDayNaYin()),prevJq:e.getPrevJieQi(true).getName(),nextJq:e.getNextJieQi(true).getName()};
   I18n.setLanguage('chs');
   zh.times[0].min='23:00';
   return {zh,en};
 }
 
+function applyStatic(){
+  document.documentElement.lang=ZHM?'zh-CN':'en';
+  document.querySelectorAll('[data-zh]').forEach(el=>{if(el.dataset.en===undefined)el.dataset.en=el.textContent;el.textContent=ZHM?el.dataset.zh:el.dataset.en});
+  $('lang').textContent=ZHM?'EN':'中文';
+  $('lang').setAttribute('aria-label',ZHM?'Switch to English':'切换到中文');
+}
+
 function render(){
+  applyStatic();
   const {zh,en}=read(cur);
   const d=cur,now=new Date();
   const isToday=d.toDateString()===now.toDateString();
   $('pick').value=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
   const leap=zh.lm<0;
-  const pil=(lab,c,e)=>`<div class="pil"><div class="seal"><span class="zh">${esc(c[0])}</span><span class="zh">${esc(c[1])}</span></div><b>${esc(e)}</b><small>${lab}</small></div>`;
-  $('hero').innerHTML=`<div><div class="big"><div class="dnum">${d.getDate()}</div><div class="dmeta"><div class="wd">${WD[d.getDay()]}${isToday?' · Today':''}</div><div class="mo">${MO[d.getMonth()]} ${d.getFullYear()}</div></div></div>
-    <div class="lunar"><span class="zh">农历${leap?'闰':''}${esc(zh.month)}月${esc(zh.day)}</span><span class="en">Lunar ${leap?'leap ':''}month ${Math.abs(zh.lm)}, day ${zh.ld}</span></div>
-    <span class="tag"><span class="zh">${esc(zh.y)}${esc(zh.sx)}年</span> · Year of the ${esc(ZE[zh.sx]||zh.sx)}${zh.jq?` · <span class="zh">${esc(zh.jq)}</span> ${esc(JQ[zh.jq]||'')} today`:''}${zh.fest.map(f=>` · <span class="zh">${esc(f)}</span> ${esc(FEST[f]||'')}`).join('')}</span></div>
-    <div class="pillars">${pil('Year',zh.y,en.y)}${pil('Month',zh.m,en.m)}${pil('Day',zh.d,en.d)}</div>`;
-  const o=OFFICERS[zh.off]||['','',0];
-  const oc=o[2]>0?'good':'badp',ol=o[2]>0?'Favourable officer':o[2]<0?'Unfavourable officer':'Neutral officer';
+  const pil=(lab,c,e)=>`<div class="pil"><div class="seal"><span class="zh">${esc(c[0])}</span><span class="zh">${esc(c[1])}</span></div>${ZHM?'':`<b>${esc(e)}</b>`}<small>${lab}</small></div>`;
+  const festTag=zh.fest.map(f=>` · ${ZT(f,FEST[f])}`).join('');
+  const jqTag=zh.jq?` · ${ZT(zh.jq,JQ[zh.jq])}${t(' today','')}`:'';
+  $('hero').innerHTML=`<div><div class="big"><div class="dnum">${d.getDate()}</div><div class="dmeta"><div class="wd">${t(WD[d.getDay()],'星期'+WDZ[d.getDay()])}${isToday?t(' · Today',' · 今天'):''}</div><div class="mo">${t(`${MO[d.getMonth()]} ${d.getFullYear()}`,`${d.getFullYear()}年${d.getMonth()+1}月`)}</div></div></div>
+    <div class="lunar"><span class="zh">农历${leap?'闰':''}${esc(zh.month)}月${esc(zh.day)}</span>${ZHM?'':`<span class="en">Lunar ${leap?'leap ':''}month ${Math.abs(zh.lm)}, day ${zh.ld}</span>`}</div>
+    <span class="tag"><span class="zh">${esc(zh.y)}${esc(zh.sx)}年</span>${ZHM?'':` · Year of the ${esc(ZE[zh.sx]||zh.sx)}`}${jqTag}${festTag}</span></div>
+    <div class="pillars">${pil(t('Year','年柱'),zh.y,en.y)}${pil(t('Month','月柱'),zh.m,en.m)}${pil(t('Day','日柱'),zh.d,en.d)}</div>`;
+  const o=OFFICERS[zh.off]||['','','',0];
+  const oDesc=t(o[1],o[2]),oV=o[3];
+  const oc=oV>0?'good':'badp',ol=oV>0?t('Favourable officer','吉日'):oV<0?t('Unfavourable officer','凶日'):t('Neutral officer','平日');
   const gGood=zh.godLuck==='吉';
+  const dayAnimal=BZ[BR.indexOf(zh.dZhi)];
   $('verdict').innerHTML=`
-   <div class="card"><h3>Day officer (建除十二神)</h3><div class="v"><span class="zh">${esc(zh.off)}</span><div><strong>${o[0]}</strong><span class="pill ${oc}">${ol}</span></div></div><p>${o[1]}</p>${ex('The Tong Shu cycles every day through 12 officers (建除十二神): Establish, Remove, Full, Balance, Stable, Initiate, Destruction, Danger, Success, Receive, Open, Close.','Each officer favours some kinds of work. Success, Open, Stable, Establish, Remove and Full are generally good. Destruction, Danger and Close are generally poor. Balance, Initiate and Receive are in between.',`Today is ${esc(zh.off)} ${o[0]}: ${o[1]}`)}</div>
-   <div class="card"><h3>Yellow or Black Belt (黄道 / 黑道)</h3><div class="v"><span class="zh" style="color:${gGood?'var(--red)':'var(--bad)'}">${esc(zh.god[0])}</span><div><strong><span class="zh">${esc(zh.god)}</span> ${esc(en.god)}</strong><span class="pill ${gGood?'good':'badp'}">${esc(zh.godType)}日 · ${gGood?'Yellow path, auspicious':'Black path, inauspicious'}</span></div></div><p>${gGood?'A Yellow Belt day: the ruling deity is kind, so the day leans lucky.':'A Black Belt day: the ruling deity is harsh, so the day leans unlucky.'}</p>${ex('Each day is ruled by one of 12 deities. Six are kind, the Yellow Belt or 黄道 (Azure Dragon, Bright Hall, Golden Coffer, Heavenly Virtue, Jade Hall, Life Governor). The other six are harsh, the Black Belt or 黑道 (White Tiger, Heavenly Punishment, Vermilion Bird, Heavenly Prison, Black Tortoise, Grappling Hook).','Many people pick a Yellow Belt day for weddings, openings and moves. The same deities also rule each two-hour block, which is where the lucky hours come from.')}</div>
-   <div class="card"><h3>Clash of the day</h3><div class="v"><span class="zh">冲${esc(zh.chong)}</span><div><strong>Clashes the ${esc(ZE[zh.chong])}</strong><span class="pill badp"><span class="zh">${esc(zh.chongGZ)}</span> · Sha ${esc(DIRS[zh.sha]||zh.sha)} <span class="zh">煞${esc(zh.sha)}</span></span></div></div><p>People born in the year of the ${esc(ZE[zh.chong])} should keep big events for another day.</p>${ex('Every day has an animal (the second character of the day pillar). It clashes with the opposite animal on the zodiac wheel, six places away. Today the day animal is the '+esc(ZE[BZ[BR.indexOf(zh.dZhi)]])+', so it clashes the '+esc(ZE[zh.chong])+'.','Sha (煞) is the direction of the day\'s killing energy. Avoid facing it for important acts like signing or starting work, and avoid digging in that direction.')}</div>`;
+   <div class="card"><h3>${t('Day officer (建除十二神)','建除十二值星')}</h3><div class="v"><span class="zh">${esc(zh.off)}</span><div><strong>${ZHM?`<span class="zh">${esc(zh.off)}日</span>`:o[0]}</strong><span class="pill ${oc}">${ol}</span></div></div><p>${oDesc}</p>${ZHM?ex('通书每天按十二值星循环：建、除、满、平、定、执、破、危、成、收、开、闭。','每个值星适合不同的事。成、开、定、建、除、满一般为吉；破、危、闭一般为凶；平、执、收介于两者之间。',`今天是${esc(zh.off)}日：${oDesc}`):ex('The Tong Shu cycles every day through 12 officers (建除十二神): Establish, Remove, Full, Balance, Stable, Initiate, Destruction, Danger, Success, Receive, Open, Close.','Each officer favours some kinds of work. Success, Open, Stable, Establish, Remove and Full are generally good. Destruction, Danger and Close are generally poor. Balance, Initiate and Receive are in between.',`Today is ${esc(zh.off)} ${o[0]}: ${oDesc}`)}</div>
+   <div class="card"><h3>${t('Yellow or Black Belt (黄道 / 黑道)','黄道 / 黑道')}</h3><div class="v"><span class="zh" style="color:${gGood?'var(--red)':'var(--bad)'}">${esc(zh.god[0])}</span><div><strong>${ZT(zh.god,en.god)}</strong><span class="pill ${gGood?'good':'badp'}">${esc(zh.godType)}日${t(gGood?' · Yellow path, auspicious':' · Black path, inauspicious',gGood?' · 吉':' · 凶')}</span></div></div><p>${gGood?t('A Yellow Belt day: the ruling deity is kind, so the day leans lucky.','黄道日：当值之神吉，整天偏吉。'):t('A Black Belt day: the ruling deity is harsh, so the day leans unlucky.','黑道日：当值之神凶，整天偏凶。')}</p>${ZHM?ex('每天由十二神之一当值。六位吉神为黄道（青龙、明堂、金匮、天德、玉堂、司命），六位凶神为黑道（白虎、天刑、朱雀、天牢、玄武、勾陈）。','很多人选黄道日嫁娶、开业、搬家。十二神同样轮值每个时辰，吉时就是这样来的。'):ex('Each day is ruled by one of 12 deities. Six are kind, the Yellow Belt or 黄道 (Azure Dragon, Bright Hall, Golden Coffer, Heavenly Virtue, Jade Hall, Life Governor). The other six are harsh, the Black Belt or 黑道 (White Tiger, Heavenly Punishment, Vermilion Bird, Heavenly Prison, Black Tortoise, Grappling Hook).','Many people pick a Yellow Belt day for weddings, openings and moves. The same deities also rule each two-hour block, which is where the lucky hours come from.')}</div>
+   <div class="card"><h3>${t('Clash of the day','今日冲煞')}</h3><div class="v"><span class="zh">冲${esc(zh.chong)}</span><div><strong>${t(`Clashes the ${esc(ZE[zh.chong])}`,`冲${esc(zh.chong)}，煞${esc(zh.sha)}`)}</strong><span class="pill badp"><span class="zh">${esc(zh.chongGZ)}</span>${ZHM?` · 煞${esc(zh.sha)}方`:` · Sha ${esc(DIRS[zh.sha]||zh.sha)} <span class="zh">煞${esc(zh.sha)}</span>`}</span></div></div><p>${t(`People born in the year of the ${esc(ZE[zh.chong])} should keep big events for another day.`,`属${esc(zh.chong)}的人今天宜把大事改期。`)}</p>${ZHM?ex(`每天都有一个生肖（日柱的地支），与生肖轮上相隔六位的生肖相冲。今天日支属${dayAnimal}，所以冲${esc(zh.chong)}。`,'煞是当天煞气所在的方位。签约、开工等要事不宜面向煞方，也不宜在该方位动土。'):ex(`Every day has an animal (the second character of the day pillar). It clashes with the opposite animal on the zodiac wheel, six places away. Today the day animal is the ${esc(ZE[dayAnimal])}, so it clashes the ${esc(ZE[zh.chong])}.`,'Sha (煞) is the direction of the day\'s killing energy. Avoid facing it for important acts like signing or starting work, and avoid digging in that direction.')}</div>`;
   renderRate(zh,o,gGood);renderFS(zh);renderComing(d);renderLucky(zh);
-  const EN_FIX={扫舍:'House cleaning',除服:'End mourning',成服:'Begin mourning',启钻:'Exhume remains',入殓:'Encoffin',馀事勿取:'Nothing else'};
-  const li=(a,b)=>a.map((x,i)=>{const t=EN_FIX[x]||(b[i]&&b[i]!==x?b[i]:'');return `<li><span class="zh">${esc(x)}</span><span class="e">${esc(t)}</span></li>`}).join('');
-  $('yj').innerHTML=`<div class="card yi"><div class="yjh"><span class="zh">宜</span><div><strong>Suitable</strong><span>Activities favoured today</span></div></div><ul class="list">${li(zh.yi,en.yi)}</ul></div>
-   <div class="card ji"><div class="yjh"><span class="zh">忌</span><div><strong>Avoid</strong><span>Activities to put off today</span></div></div><ul class="list">${li(zh.ji,en.ji)}</ul></div>`+`<div style="grid-column:1/-1">${ex('宜 (yi) lists activities the almanac says go well today, and 忌 (ji) lists ones to put off. They are worked out from the day officer, the day pillar and lucky and unlucky stars of the day, using classical rule tables.','馀事勿取 (Nothing else) means only the listed activities are recommended, so keep everything else ordinary. Different printed Tong Shu books use slightly different rule sets, so lists can vary a little from your book.')}</div>`;
+  const li=(a,b)=>a.map((x,i)=>{const e=ZHM?'':(EN_FIX[x]||(b[i]&&b[i]!==x?b[i]:''));return `<li><span class="zh">${esc(x)}</span><span class="e">${esc(e)}</span></li>`}).join('');
+  $('yj').innerHTML=`<div class="card yi"><div class="yjh"><span class="zh">宜</span><div><strong>${t('Suitable','宜')}</strong><span>${t('Activities favoured today','今天适合做的事')}</span></div></div><ul class="list">${li(zh.yi,en.yi)}</ul></div>
+   <div class="card ji"><div class="yjh"><span class="zh">忌</span><div><strong>${t('Avoid','忌')}</strong><span>${t('Activities to put off today','今天不宜做的事')}</span></div></div><ul class="list">${li(zh.ji,en.ji)}</ul></div>`+`<div style="grid-column:1/-1">${ZHM?ex('「宜」列出通书认为今天适合的事，「忌」列出今天应避免的事。这些是按值星、日柱和当天吉神凶煞，依古典规则推算出来的。','「馀事勿取」表示只推荐所列之事，其他事情照常即可。不同印刷版通书的规则略有不同，所以宜忌可能与您的书稍有差异。'):ex('宜 (yi) lists activities the almanac says go well today, and 忌 (ji) lists ones to put off. They are worked out from the day officer, the day pillar and lucky and unlucky stars of the day, using classical rule tables.','馀事勿取 (Nothing else) means only the listed activities are recommended, so keep everything else ordinary. Different printed Tong Shu books use slightly different rule sets, so lists can vary a little from your book.')}</div>`;
   const nh=now.getHours(),hIdx=nh===23?0:Math.floor((nh+1)/2);
-  const good=zh.times.filter(t=>t.luck==='吉').length;
-  $('hTitle').textContent=`Lucky hours: ${good} of 12 are auspicious`;
-  $('hours').innerHTML=zh.times.map((t,i)=>{const g=t.luck==='吉',n=isToday&&i===hIdx;return `<div class="hr${g?' g':''}${n?' now':''}"><div class="t"><span>${t.min}–${t.max}</span>${n?'<span class="nowt">Now</span>':''}</div><span class="zh">${esc(t.zhi)}时</span><div class="l">${g?'Auspicious':'Inauspicious'}</div><div class="c">${esc(t.gz)} · <span class="zh">${esc(t.god)}</span> · clashes ${esc(ZE[t.ch])}</div></div>`}).join('');
+  const good=zh.times.filter(x=>x.luck==='吉').length;
+  $('hTitle').textContent=t(`Lucky hours: ${good} of 12 are auspicious`,`吉时：十二时辰中有${good}个吉时`);
+  $('hours').innerHTML=zh.times.map((x,i)=>{const g=x.luck==='吉',n=isToday&&i===hIdx;return `<div class="hr${g?' g':''}${n?' now':''}"><div class="t"><span>${x.min}–${x.max}</span>${n?`<span class="nowt">${t('Now','现在')}</span>`:''}</div><span class="zh">${esc(x.zhi)}时</span><div class="l">${g?t('Auspicious','吉'):t('Inauspicious','凶')}</div><div class="c">${esc(x.gz)} · <span class="zh">${esc(x.god)}</span> · ${t(`clashes ${esc(ZE[x.ch])}`,`冲${esc(x.ch)}`)}</div></div>`}).join('');
   const kv=(k,v)=>`<div class="kv"><span>${k}</span><span>${v}</span></div>`;
-  const dir=c=>`${esc(DIRS[c]||c)} <span class="zh">${esc(c)}</span>`;
   const nj=zh.nextJq;
-  $('more').innerHTML=`<div>${kv('God of Wealth <span class="zh">财神</span>',dir(zh.cai))}${kv('God of Joy <span class="zh">喜神</span>',dir(zh.xi))}${kv('God of Fortune <span class="zh">福神</span>',dir(zh.fu))}</div>
-   <div>${kv('Day element (纳音)',`<span class="zh">${esc(zh.nayin)}</span> ${esc(en.nayin)}`)}${kv('Lunar mansion (宿)',`<span class="zh">${esc(zh.xiu)}</span> · ${zh.xiuLuck==='吉'?'auspicious':'inauspicious'}`)}${kv('Flying star (九星)',`<span class="zh">${esc(zh.star)}</span>`)}</div>
-   <div>${kv('Solar term',`<span class="zh">${esc(zh.prevJq)}</span> ${esc(en.prevJq)}`)}${kv('Next term',`<span class="zh">${esc(nj.getName())}</span> ${esc(en.nextJq)}, ${esc(nj.getSolar().toYmd())}`)}${kv('Lucky stars',`<span class="zh">${esc(zh.jishen.join(' '))}</span>`)}</div>
-   <div style="grid-column:1/-1">${kv('Evil stars',`<span class="zh">${esc(zh.xiong.join(' '))}</span>`)}${kv('Peng Zu taboos (彭祖百忌)',`<span class="zh">${esc(zh.pz.join('，'))}</span>`)}</div>`;
+  $('more').innerHTML=`<div>${kv(t('God of Wealth <span class="zh">财神</span>','财神'),DZ(zh.cai))}${kv(t('God of Joy <span class="zh">喜神</span>','喜神'),DZ(zh.xi))}${kv(t('God of Fortune <span class="zh">福神</span>','福神'),DZ(zh.fu))}</div>
+   <div>${kv(t('Day element (纳音)','纳音'),ZT(zh.nayin,en.nayin))}${kv(t('Lunar mansion (宿)','二十八宿'),`<span class="zh">${esc(zh.xiu)}</span> · ${zh.xiuLuck==='吉'?t('auspicious','吉'):t('inauspicious','凶')}`)}${kv(t('Flying star (九星)','日飞星'),`<span class="zh">${esc(zh.star)}</span>`)}</div>
+   <div>${kv(t('Solar term','当前节气'),ZT(zh.prevJq,en.prevJq))}${kv(t('Next term','下一节气'),`${ZT(nj.getName(),en.nextJq)}, ${esc(nj.getSolar().toYmd())}`)}${kv(t('Lucky stars','吉神宜趋'),`<span class="zh">${esc(zh.jishen.join(' '))}</span>`)}</div>
+   <div style="grid-column:1/-1">${kv(t('Evil stars','凶煞宜忌'),`<span class="zh">${esc(zh.xiong.join(' '))}</span>`)}${kv(t('Peng Zu taboos (彭祖百忌)','彭祖百忌'),`<span class="zh">${esc(zh.pz.join('，'))}</span>`)}</div>`;
 }
+
 function renderRate(zh,o,gGood){
-  let g=(o[2])+(gGood?1:-1);const why=[`${o[0]} officer`,gGood?'Yellow Belt':'Black Belt'];
-  const suiPo=Math.abs(BR.indexOf(zh.dZhi)-BR.indexOf(zh.yZhi))===6;if(suiPo){g-=1;why.push('Year Breaker day (岁破)')}
-  const cls=g>=1?'r2':g>=0?'r1':'r0',lab=g>=1?'Good day':g>=0?'Mixed day':'Poor day',ch=g>=1?'吉':g>=0?'平':'凶';
-  let html=`<div class="rcard ${cls}"><div class="badge">${ch}</div><div><h3>Today in general</h3><strong>${lab}</strong><p class="why">${esc(why.join(' · '))}</p>${ex('A quick summary of the day for everyone. It adds up two things: the day officer (good, neutral or bad) and the belt (Yellow Belt is lucky, Black Belt is unlucky).','A Year Breaker day, when the day animal clashes the year animal, counts against it too. Two lucky signs make a Good day, one of each makes a Mixed day, and two unlucky signs make a Poor day.',`Today: the ${esc(o[0])} officer is ${o[2]>0?'favourable':o[2]<0?'unfavourable':'neutral'} and it is a ${gGood?'Yellow':'Black'} Belt day${suiPo?', and it is a Year Breaker day':''}.`)}</div></div>`;
+  const oV=o[3];
+  let g=oV+(gGood?1:-1);const why=[t(`${o[0]} officer`,`${zh.off}日`),gGood?t('Yellow Belt','黄道'):t('Black Belt','黑道')];
+  const suiPo=Math.abs(BR.indexOf(zh.dZhi)-BR.indexOf(zh.yZhi))===6;if(suiPo){g-=1;why.push(t('Year Breaker day (岁破)','岁破日'))}
+  const cls=g>=1?'r2':g>=0?'r1':'r0',lab=g>=1?t('Good day','吉日'):g>=0?t('Mixed day','平日'):t('Poor day','凶日'),ch=g>=1?'吉':g>=0?'平':'凶';
+  const exG=ZHM?ex('给所有人的当日总评，综合两项：值星（吉、平、凶）和黄道黑道（黄道吉、黑道凶）。','若遇岁破日（日支冲年支）再减一分。两项皆吉为吉日，一吉一凶为平日，两项皆凶为凶日。',`今天：${esc(zh.off)}日为${oV>0?'吉':oV<0?'凶':'平'}，且为${gGood?'黄道':'黑道'}日${suiPo?'，又逢岁破':''}。`):ex('A quick summary of the day for everyone. It adds up two things: the day officer (good, neutral or bad) and the belt (Yellow Belt is lucky, Black Belt is unlucky).','A Year Breaker day, when the day animal clashes the year animal, counts against it too. Two lucky signs make a Good day, one of each makes a Mixed day, and two unlucky signs make a Poor day.',`Today: the ${esc(o[0])} officer is ${oV>0?'favourable':oV<0?'unfavourable':'neutral'} and it is a ${gGood?'Yellow':'Black'} Belt day${suiPo?', and it is a Year Breaker day':''}.`);
+  let html=`<div class="rcard ${cls}"><div class="badge">${ch}</div><div><h3>${t('Today in general','今日总评')}</h3><strong>${lab}</strong><p class="why">${esc(why.join(' · '))}</p>${exG}</div></div>`;
   const b=birthInfo();
-  if(!b){html+=`<div class="rcard"><div class="badge zh" style="color:var(--mute)">我</div><div><h3>For you</h3><strong>Add your birth date</strong><p class="why">Rates each day against your zodiac and Day Master. Saved only on this device.</p><div class="birth"><input type="date" id="bd" aria-label="Your birth date"><button id="bdSave">Save</button></div>${ex('A day can be good in general but bad for you, or the other way round. Your birth date gives your zodiac animal and your Day Master, the element of the day you were born, which feng shui treats as your "self".','Nothing leaves this device: the date is stored only in this browser.')}</div></div>`}
+  if(!b){html+=`<div class="rcard"><div class="badge zh" style="color:var(--mute)">我</div><div><h3>${t('For you','个人运势')}</h3><strong>${t('Add your birth date','输入您的出生日期')}</strong><p class="why">${t('Rates each day against your zodiac and Day Master. Saved only on this device.','按您的生肖与日主评每天吉凶。只保存在本设备上。')}</p><div class="birth"><input type="date" id="bd" aria-label="${t('Your birth date','出生日期')}"><button id="bdSave">${t('Save','保存')}</button></div>${ZHM?ex('一天可能对大家是吉日，对您却不利，反之亦然。从出生日期可得出您的生肖与日主（出生当天的天干五行），风水视之为「自己」。','资料不会离开本设备，只保存在这个浏览器里。'):ex('A day can be good in general but bad for you, or the other way round. Your birth date gives your zodiac animal and your Day Master, the element of the day you were born, which feng shui treats as your "self".','Nothing leaves this device: the date is stored only in this browser.')}</div></div>`}
   else{
-    let p=0;const r=[];const a=b.zhi,dz=zh.dZhi;
-    if(Math.abs(BR.indexOf(a)-BR.indexOf(dz))===6){p-=3;r.push(`day clashes your ${ZE[b.sx]}`)}
-    else if(pair(SIX,a,dz)){p+=2;r.push(`six harmony with your ${ZE[b.sx]}`)}
-    else if(TRI.some(t=>t.includes(a)&&t.includes(dz)&&a!==dz)){p+=2;r.push(`three harmony with your ${ZE[b.sx]}`)}
-    else if(pair(HARM,a,dz)){p-=1;r.push(`harm (害) with your ${ZE[b.sx]}`)}
-    else if(a===dz){p+=1;r.push(`same animal as you`)}
+    let p=0;const r=[];const a=b.zhi,dz=zh.dZhi,an=Z(b.sx);
+    if(Math.abs(BR.indexOf(a)-BR.indexOf(dz))===6){p-=3;r.push(t(`day clashes your ${an}`,`日冲您的生肖${an}`))}
+    else if(pair(SIX,a,dz)){p+=2;r.push(t(`six harmony with your ${an}`,`与您的生肖${an}六合`))}
+    else if(TRI.some(x=>x.includes(a)&&x.includes(dz)&&a!==dz)){p+=2;r.push(t(`three harmony with your ${an}`,`与您的生肖${an}三合`))}
+    else if(pair(HARM,a,dz)){p-=1;r.push(t(`harm (害) with your ${an}`,`与您的生肖${an}相害`))}
+    else if(a===dz){p+=1;r.push(t('same animal as you','与您同生肖'))}
     const me=STEM_EL[b.dm],day=STEM_EL[zh.dGan];
-    if(day===me){p+=1;r.push(`${day} day supports your ${me} self`)}else if(GEN[day]===me){p+=1;r.push(`${day} day feeds your ${me} self`)}else if(CTL[me]===day){p+=1;r.push(`${day} day is wealth for ${me}`)}else if(CTL[day]===me){p-=1;r.push(`${day} day pressures your ${me} self`)}else{r.push(`${day} day drains your ${me} self a little`)}
+    if(day===me){p+=1;r.push(t(`${day} day supports your ${me} self`,`${E(day)}日比助您的${E(me)}日主`))}
+    else if(GEN[day]===me){p+=1;r.push(t(`${day} day feeds your ${me} self`,`${E(day)}日生扶您的${E(me)}日主`))}
+    else if(CTL[me]===day){p+=1;r.push(t(`${day} day is wealth for ${me}`,`${E(day)}日为${E(me)}日主之财`))}
+    else if(CTL[day]===me){p-=1;r.push(t(`${day} day pressures your ${me} self`,`${E(day)}日克制您的${E(me)}日主`))}
+    else{r.push(t(`${day} day drains your ${me} self a little`,`${E(day)}日稍泄您的${E(me)}日主`))}
     p+=g>0?1:g<0?-1:0;
-    const pc=p>=2?'r2':p>=0?'r1':'r0',pl=p>=2?'Good for you':p>=0?'Average for you':'Be careful today';
-    html+=`<div class="rcard ${pc}"><div class="badge">${p>=2?'吉':p>=0?'平':'凶'}</div><div><h3>For you · ${esc(ZE[b.sx])} · Day Master <span class="zh">${esc(b.dm)}</span> ${esc(me)}</h3><strong>${pl}</strong><p class="why">${esc(r.join(' · '))}</p><div class="birth"><span>Born ${esc(birth)}</span><button id="bdClear">Remove</button></div>${ex('Your animal vs the day animal: a clash (opposite animals, e.g. Rat and Horse) is the strongest bad sign. Harm (害) is a milder bad sign. Six harmony and three harmony are friendly pairs and count as good.','Your Day Master vs the day element: a day of your own element, or the element that feeds yours, supports you. A day of the element yours controls brings wealth. A day of the element that controls yours brings pressure. A day of the element yours feeds tires you a little.','The general day rating is added on top. That makes Good for you, Average for you or Be careful today.')}</div></div>`}
+    const pc=p>=2?'r2':p>=0?'r1':'r0',pl=p>=2?t('Good for you','对您吉'):p>=0?t('Average for you','对您平'):t('Be careful today','今天宜小心');
+    html+=`<div class="rcard ${pc}"><div class="badge">${p>=2?'吉':p>=0?'平':'凶'}</div><div><h3>${t(`For you · ${esc(ZE[b.sx])} · Day Master <span class="zh">${esc(b.dm)}</span> ${esc(me)}`,`个人运势 · 属${esc(b.sx)} · 日主${esc(b.dm)}${E(me)}`)}</h3><strong>${pl}</strong><p class="why">${esc(r.join(' · '))}</p><div class="birth"><span>${t('Born','出生')} ${esc(birth)}</span><button id="bdClear">${t('Remove','删除')}</button></div>${ZHM?ex('生肖与日支：相冲（如鼠与马）是最凶的信号，相害较轻；六合、三合是友好的组合，算吉。','日主与当日五行：同五行或生您的五行为助力；您所克的五行为财；克您的五行带来压力；您所生的五行会稍微消耗您。','再加上当日总评，得出：对您吉、对您平、今天宜小心。'):ex('Your animal vs the day animal: a clash (opposite animals, e.g. Rat and Horse) is the strongest bad sign. Harm (害) is a milder bad sign. Six harmony and three harmony are friendly pairs and count as good.','Your Day Master vs the day element: a day of your own element, or the element that feeds yours, supports you. A day of the element yours controls brings wealth. A day of the element that controls yours brings pressure. A day of the element yours feeds tires you a little.','The general day rating is added on top. That makes Good for you, Average for you or Be careful today.')}</div></div>`}
   $('rate').innerHTML=html;
   if($('bdSave'))$('bdSave').onclick=()=>{const v=$('bd').value;if(v){birth=v;put('ts-birth',v);render()}};
   if($('bdClear'))$('bdClear').onclick=()=>{birth='';try{store&&store.removeItem('ts-birth')}catch(e){};render()};
 }
 function renderFS(zh){
   const yc=chart(zh.yStar),mc=chart(zh.mStar);
-  $('lo').innerHTML=GRID.map(k=>{const st=STAR[yc[k]];return `<div class="cell ${st[3]?'g':'b'}"><span class="dn">${DN[k][0]} <span class="zh">${DN[k][1]}</span></span><span class="ms" title="This month's star">${mc[k]}</span><span class="ys">${yc[k]}</span><span class="sn">${esc(st[1])}: ${esc(st[2])}</span></div>`}).join('');
-  const ds=STAR[zh.dStar];$('dstar').textContent=`${ds[0]} ${ds[1]}`;
+  $('lo').innerHTML=GRID.map(k=>{const st=STAR[yc[k]];return `<div class="cell ${st[4]?'g':'b'}"><span class="dn">${ZHM?`<span class="zh">${DN[k][1]}</span>`:`${DN[k][0]} <span class="zh">${DN[k][1]}</span>`}</span><span class="ms" title="${t('This month\'s star','月飞星')}">${mc[k]}</span><span class="ys">${yc[k]}</span><span class="sn">${ZHM?`<span class="zh">${st[0]}</span>：${st[3]}`:`${esc(st[1])}: ${esc(st[2])}`}</span></div>`}).join('');
+  const ds=STAR[zh.dStar];$('dstar').textContent=ZHM?`${ds[0]}（${ds[3]}）`:`${ds[0]} ${ds[1]}`;
   const yi=BR.indexOf(zh.yZhi),ts=BR_DIR[yi],sp=BR_DIR[(yi+6)%12],ss=SANSHA[zh.yZhi],y5=where(yc,5),m5=where(mc,5),y2=where(yc,2);
-  const kv=(k,v)=>`<div class="kv"><span>${k}</span><span>${v}</span></div>`;const dd=k=>`<b>${DN[k][0]}</b> <span class="zh">${DN[k][1]}</span>`;
-  $('avoid').innerHTML=`<h3 style="margin:0 0 4px;font-size:17px">Directions to avoid this year</h3><p class="note" style="margin:0 0 8px">Avoid digging, renovating, or sitting with your back to these. Don't face Tai Sui head on.</p>`+kv('Tai Sui (太岁)',dd(ts))+kv('Year Breaker (岁破)',dd(sp))+kv('Three Killings (三煞)',dd(ss))+kv('Five Yellow, year (五黄)',dd(y5))+kv('Five Yellow, month',dd(m5))+kv('Illness star 2 (二黑)',dd(y2))+kv('Today\'s Sha (日煞)',`<b>${esc(DIRS[zh.sha]||zh.sha)}</b> <span class="zh">${esc(zh.sha)}</span>`)+ex('Tai Sui (太岁), the Grand Duke, sits in the direction of the year animal. You may sit with it behind you for support, but never face it head on or dig there.','Year Breaker (岁破) is the opposite direction to Tai Sui, which clashes with the Grand Duke, so avoid starting work there. Three Killings (三煞) is a direction set by the year animal\'s group; do not sit with your back to it or renovate there.','Five Yellow (五黄) is the most unlucky Flying Star. Its sector, for the year and for the month, should not be renovated or disturbed. The illness star 2 (二黑) is the second worst.')
+  const kv=(k,v)=>`<div class="kv"><span>${k}</span><span>${v}</span></div>`;
+  $('avoid').innerHTML=`<h3 style="margin:0 0 4px;font-size:17px">${t('Directions to avoid this year','今年应避开的方位')}</h3><p class="note" style="margin:0 0 8px">${t('Avoid digging, renovating, or sitting with your back to these. Don\'t face Tai Sui head on.','这些方位不宜动土、装修，也不宜背对而坐；不可正面冲向太岁。')}</p>`
+   +kv(t('Tai Sui (太岁)','太岁'),D(ts))+kv(t('Year Breaker (岁破)','岁破'),D(sp))+kv(t('Three Killings (三煞)','三煞'),D(ss))+kv(t('Five Yellow, year (五黄)','五黄（年）'),D(y5))+kv(t('Five Yellow, month','五黄（月）'),D(m5))+kv(t('Illness star 2 (二黑)','二黑病符'),D(y2))+kv(t('Today\'s Sha (日煞)','日煞'),DZ(zh.sha))
+   +(ZHM?ex('太岁位于当年生肖所在的方位。可以背靠太岁而坐以得其助，但不可面向太岁，也不可在该方位动土。','岁破在太岁的对面，与太岁相冲，不宜在此方位开工。三煞由当年生肖所属三合局决定，不宜背对三煞而坐或在该方位装修。','五黄是最凶的飞星，年五黄和月五黄所在方位都不宜装修或惊动。二黑病符是第二凶的星。'):ex('Tai Sui (太岁), the Grand Duke, sits in the direction of the year animal. You may sit with it behind you for support, but never face it head on or dig there.','Year Breaker (岁破) is the opposite direction to Tai Sui, which clashes with the Grand Duke, so avoid starting work there. Three Killings (三煞) is a direction set by the year animal\'s group; do not sit with your back to it or renovate there.','Five Yellow (五黄) is the most unlucky Flying Star. Its sector, for the year and for the month, should not be renovated or disturbed. The illness star 2 (二黑) is the second worst.'));
 }
 function renderComing(d){
-  const out=[];for(let i=0;i<=60&&out.length<8;i++){const t=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i,12);const l=Solar.fromYmdHms(t.getFullYear(),t.getMonth()+1,t.getDate(),12,0,0).getLunar();const items=[];const jq=l.getJieQi();if(jq)items.push([jq,JQ[jq]||'','Solar term']);l.getFestivals().forEach(f=>items.push([f,FEST[f]||'','Festival']));items.forEach(x=>out.push([t,i,...x]))}
-  $('coming').innerHTML=out.length?out.map(([t,i,zhn,en,kind])=>`<div class="ev"><span class="dt">${t.getDate()} ${MO[t.getMonth()].slice(0,3)}</span><span><span class="zh">${esc(zhn)}</span> ${esc(en)} <span class="in">· ${kind}${i===0?' · today':i===1?' · tomorrow':` · in ${i} days`}</span></span></div>`).join(''):'<p class="note">Nothing in the next 60 days.</p>';
+  const out=[];for(let i=0;i<=60&&out.length<8;i++){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i,12);const l=Solar.fromYmdHms(x.getFullYear(),x.getMonth()+1,x.getDate(),12,0,0).getLunar();const items=[];const jq=l.getJieQi();if(jq)items.push([jq,JQ[jq]||'',t('Solar term','节气')]);l.getFestivals().forEach(f=>items.push([f,FEST[f]||'',t('Festival','节日')]));items.forEach(y=>out.push([x,i,...y]))}
+  $('coming').innerHTML=out.length?out.map(([x,i,zhn,en,kind])=>`<div class="ev"><span class="dt">${t(`${x.getDate()} ${MO[x.getMonth()].slice(0,3)}`,`${x.getMonth()+1}月${x.getDate()}日`)}</span><span>${ZT(zhn,en)} <span class="in">· ${kind}${i===0?t(' · today',' · 今天'):i===1?t(' · tomorrow',' · 明天'):t(` · in ${i} days`,` · ${i}天后`)}</span></span></div>`).join(''):`<p class="note">${t('Nothing in the next 60 days.','未来60天没有节气或节日。')}</p>`;
 }
 function renderLucky(zh){
   const b=birthInfo();let base,src;
-  if(b){const me=STEM_EL[b.dm];const res=Object.keys(GEN).find(k=>GEN[k]===me);base=[me,res];src=`For your ${me} Day Master: your own element and the one that feeds it (${res}).`}
-  else{const de=STEM_EL[zh.dGan];const res=Object.keys(GEN).find(k=>GEN[k]===de);base=[de,res];src=`From today's ${de} day stem and the element that feeds it (${res}). Add your birth date for a personal version.`}
+  if(b){const me=STEM_EL[b.dm];const res=Object.keys(GEN).find(k=>GEN[k]===me);base=[me,res];src=t(`For your ${me} Day Master: your own element and the one that feeds it (${res}).`,`按您的${E(me)}日主：本身的五行，加上生扶它的五行（${E(res)}）。`)}
+  else{const de=STEM_EL[zh.dGan];const res=Object.keys(GEN).find(k=>GEN[k]===de);base=[de,res];src=t(`From today's ${de} day stem and the element that feeds it (${res}). Add your birth date for a personal version.`,`按今天日干的${E(de)}，加上生扶它的五行（${E(res)}）。输入出生日期可得个人版。`)}
   $('lcSub').textContent=src;
   const cols=base.flatMap(e=>EL_COL[e].map(c=>[...c,e])),nums=[...new Set(base.flatMap(e=>EL_NUM[e]))];
-  $('lucky').innerHTML=`<div class="chips">${cols.map(([n,c,e])=>`<span class="chip"><span class="sw" style="background:${c}"></span>${n} <span class="zh" style="color:var(--mute)">${EL_ZH[e]}</span></span>`).join('')}</div><div>${nums.map(n=>`<span class="num">${n}</span>`).join('')}</div><p class="note">Colours to wear or carry, numbers to favour. Elements: ${base.map(e=>`${e} ${EL_ZH[e]}`).join(', ')}.</p>`+ex('Everything belongs to one of five elements: Wood, Fire, Earth, Metal and Water. Each element is fed by another (Water feeds Wood, Wood feeds Fire, Fire feeds Earth, Earth feeds Metal, Metal feeds Water).','Lucky colours and numbers come from your element plus the one that feeds it. Colours: Wood green, Fire red, Earth yellow, Metal white and gold, Water black and blue. Numbers follow the old He Tu chart: Water 1 and 6, Fire 2 and 7, Wood 3 and 8, Metal 4 and 9, Earth 5 and 0. This is a popular modern practice, not part of the classic almanac.');
+  $('lucky').innerHTML=`<div class="chips">${cols.map(([n,nz,c,e])=>`<span class="chip"><span class="sw" style="background:${c}"></span>${ZHM?nz:n} <span class="zh" style="color:var(--mute)">${EL_ZH[e]}</span></span>`).join('')}</div><div>${nums.map(n=>`<span class="num">${n}</span>`).join('')}</div><p class="note">${t('Colours to wear or carry, numbers to favour. Elements: ','宜穿戴的颜色与宜选用的数字。五行：')}${base.map(e=>ZHM?EL_ZH[e]:`${e} ${EL_ZH[e]}`).join(t(', ','、'))}${t('.','。')}</p>`
+   +(ZHM?ex('万物分属五行：木、火、土、金、水。五行相生：水生木、木生火、火生土、土生金、金生水。','幸运颜色与数字取自您的五行及生扶它的五行。颜色：木绿、火红、土黄、金白与金、水黑与蓝。数字按河图：水一六、火二七、木三八、金四九、土五零。这是现代流行做法，并非传统通书内容。'):ex('Everything belongs to one of five elements: Wood, Fire, Earth, Metal and Water. Each element is fed by another (Water feeds Wood, Wood feeds Fire, Fire feeds Earth, Earth feeds Metal, Metal feeds Water).','Lucky colours and numbers come from your element plus the one that feeds it. Colours: Wood green, Fire red, Earth yellow, Metal white and gold, Water black and blue. Numbers follow the old He Tu chart: Water 1 and 6, Fire 2 and 7, Wood 3 and 8, Metal 4 and 9, Earth 5 and 0. This is a popular modern practice, not part of the classic almanac.'));
 }
 const shift=n=>{cur=new Date(cur.getFullYear(),cur.getMonth(),cur.getDate()+n,12);render()};
 $('prev').onclick=()=>shift(-1);
 $('next').onclick=()=>shift(1);
 $('today').onclick=()=>{cur=new Date();cur.setHours(12,0,0,0);render()};
+$('lang').onclick=()=>{lang=ZHM?'en':'zh';ZHM=lang==='zh';put('ts-lang',lang);render()};
 $('pick').onchange=e=>{const v=e.target.value.split('-').map(Number);if(v.length===3&&v[0]){cur=new Date(v[0],v[1]-1,v[2],12);render()}};
 document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT')return;if(e.key==='ArrowLeft')shift(-1);if(e.key==='ArrowRight')shift(1)});
 let tx=null;document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
-document.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>70&&!e.target.closest('select,input'))shift(dx<0?1:-1)});
-try{render()}catch(err){$('hero').textContent='Could not load the almanac library. Check your connection and reload.'}
+document.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>70&&!e.target.closest('select,input,details'))shift(dx<0?1:-1)});
+try{render()}catch(err){$('hero').textContent='Could not load the almanac library. Check your connection and reload. 无法载入通书资料，请检查网络后重试。'}
 }
 </script>
 
