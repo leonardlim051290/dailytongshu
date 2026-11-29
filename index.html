@@ -9226,15 +9226,36 @@ function autoCentre(src){
   for(let j=m;j<h-m;j++)for(let i=m;i<w-m;i++){const p=(j*w+i)*4;if(d[p]*.3+d[p+1]*.59+d[p+2]*.11<140){if(i<x0)x0=i;if(i>x1)x1=i;if(j<y0)y0=j;if(j>y1)y1=j}}
   if(x1<0)return [.5,.5];return [(x0+x1)/2/w,(y0+y1)/2/h];
 }
+let pdfDoc=null,pdfPage=1,pdfBusy=false;
+function usePlanCanvas(c){
+  const url=c.toDataURL('image/jpeg',.85),[ax,ay]=autoCentre(c);
+  home=Object.assign(hmDefault(),{view:home.view,facing:home.facing,cx:ax,cy:ay});homeImg=url;hmImgEl=null;hmMode='';hmFocus=-1;hmMsg='';
+  try{if(!store)throw 0;store.setItem(HIMG,url)}catch(err){hmMsg=t('There is not enough storage on this device to keep the plan, so it will be gone when you close the app.','此设备储存空间不足，关闭后平面图不会保存。')}
+  saveHome();renderHome(hmZh);const st=$('hmStage');if(st)st.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function loadPdfJs(){
+  if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);
+  return new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='pdfjs/pdf.min.js';sc.onload=()=>{if(!window.pdfjsLib)return no();window.pdfjsLib.GlobalWorkerOptions.workerSrc='pdfjs/pdf.worker.min.js';ok(window.pdfjsLib)};sc.onerror=no;document.head.appendChild(sc)});
+}
+async function renderPdfPage(n){
+  pdfBusy=true;pdfPage=n;
+  try{const pg=await pdfDoc.getPage(n),v0=pg.getViewport({scale:1}),sc=1600/Math.max(v0.width,v0.height),vp=pg.getViewport({scale:sc});
+    const c=document.createElement('canvas');c.width=Math.round(vp.width);c.height=Math.round(vp.height);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+    await pg.render({canvasContext:x,viewport:vp}).promise;pdfBusy=false;usePlanCanvas(c);if(pdfDoc.numPages>1){hmMsg=t(`This PDF has ${pdfDoc.numPages} pages; showing page ${n}. If the plan is on another page, change it under “PDF page”.`,`此 PDF 共 ${pdfDoc.numPages} 页，现显示第 ${n} 页。若平面图在别页，请在「PDF 页面」切换。`);renderHome(hmZh)}
+  }catch(err){pdfBusy=false;hmMsg=t("Couldn't draw that PDF page. Try another page, or a screenshot of the plan.",'无法显示这一页 PDF，请换一页，或改用平面图截图。');renderHome(hmZh)}
+}
+async function loadPdf(file){
+  pdfBusy=true;hmMsg=t('Opening the PDF…','正在打开 PDF…');renderHome(hmZh);
+  try{const lib=await loadPdfJs();const buf=await file.arrayBuffer();pdfDoc=await lib.getDocument({data:new Uint8Array(buf),isEvalSupported:false}).promise;await renderPdfPage(1)}
+  catch(err){pdfBusy=false;pdfDoc=null;hmMsg=(err&&err.name==='PasswordException')?t('This PDF is password-protected. Open it, take a screenshot of the plan and upload that instead.','此 PDF 有密码保护，请打开后截图平面图再上传。'):t("Couldn't open that PDF. You need to be online the first time you open a PDF; otherwise upload a screenshot of the plan.",'无法打开这个 PDF。第一次打开 PDF 需要联网；也可以改用平面图截图。');renderHome(hmZh)}
+}
 function loadPlan(file){
+  if(file.type==='application/pdf'||/\.pdf$/i.test(file.name||'')){loadPdf(file);return}
+  pdfDoc=null;
   const rd=new FileReader();
   rd.onload=()=>{const im=new Image();
-    im.onload=()=>{const s=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
-      const url=c.toDataURL('image/jpeg',.85),[ax,ay]=autoCentre(c);
-      home=Object.assign(hmDefault(),{view:home.view,facing:home.facing,cx:ax,cy:ay});homeImg=url;hmImgEl=null;hmMode='';hmFocus=-1;hmMsg='';
-      try{if(!store)throw 0;store.setItem(HIMG,url)}catch(err){hmMsg=t('There is not enough storage on this device to keep the plan, so it will be gone when you close the app.','此设备储存空间不足，关闭后平面图不会保存。')}
-      saveHome();renderHome(hmZh);const st=$('hmStage');if(st)st.scrollIntoView({behavior:'smooth',block:'start'})};
-    im.onerror=()=>{hmMsg=t("Couldn't read that image. Try a JPG or PNG screenshot of your plan.",'无法读取这张图片，请改用平面图的 JPG 或 PNG 截图。');renderHome(hmZh)};
+    im.onload=()=>{const s=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);usePlanCanvas(c)};
+    im.onerror=()=>{hmMsg=t("Couldn't read that image. Try a JPG, PNG or PDF of your plan.",'无法读取这张图片，请改用平面图的 JPG、PNG 或 PDF。');renderHome(hmZh)};
     im.src=rd.result};
   rd.readAsDataURL(file);
 }
@@ -9258,8 +9279,8 @@ function renderHome(zh){
     kc+=`<p class="why">${t(`Sits ${DN[sit][0]}, faces ${DN[fac][0]}: a ${tr[0]} (${tr[1]}) house, ${he?'East':'West'} group.`,`坐${DN[sit][1]}向${DN[fac][1]}：${tr[1]}宅，${he?'东四宅':'西四宅'}。`)} ${kua?(kua.east===he?t('It matches your group. Good.','与您的命卦同组，相配。'):t('It is the other group from you. That is common; what matters most is putting your bed, desk and door use in your good sectors.','与您的命卦不同组。这很常见，最重要的是把床、书桌和常用的门放在您的吉方。')):''}</p>`}
   kc+=(ZHM?ex('八宅法按出生年份（以立春为界）和性别推算命卦，分为东四命（1、3、4、9）和西四命（2、6、7、8）。每人有四个吉方、四个凶方。','吉方宜放床、书桌、常用的门；厨房炉灶和厕所反而宜放在凶方，以「压凶」或「冲走凶气」。'):ex('Eight Mansions (八宅) works out your Kua number (命卦) from your birth year (counted from Li Chun, about 4 February) and gender. Kua 1, 3, 4 and 9 are the East group; 2, 6, 7 and 8 are the West group. Each person has four good and four bad directions.','Put your bed, desk and the door you use most in good sectors. The kitchen stove and toilet are the opposite: they are best in bad sectors, where they "press down" or "flush away" the bad energy.'))+`</div>`;
   if(!homeImg){
-    box.innerHTML=`<div class="hm"><div class="card hmup"><p style="margin:0 0 12px">${t('Upload a picture of your floorplan: a photo, a screenshot, or the plan from your property listing. It stays on this device only and is never sent anywhere.','上传您家的平面图：照片、截图或房产资料上的图都可以。图片只保存在本设备上，不会上传到任何地方。')}</p>
-      <label class="hmbtn on"><input type="file" accept="image/*" id="hmFile" hidden>${t('Upload floorplan','上传平面图')}</label>${hmMsg?`<p class="why" role="status">${esc(hmMsg)}</p>`:''}
+    box.innerHTML=`<div class="hm"><div class="card hmup"><p style="margin:0 0 12px">${t('Upload your floorplan: a photo, a screenshot, the plan from your property listing, or a PDF. It stays on this device only and is never sent anywhere.','上传您家的平面图：照片、截图、房产资料上的图或 PDF 都可以。图片只保存在本设备上，不会上传到任何地方。')}</p>
+      <label class="hmbtn on"><input type="file" accept="image/*,application/pdf,.pdf" id="hmFile" hidden>${t('Upload floorplan','上传平面图')}</label>${hmMsg?`<p class="why" role="status">${esc(hmMsg)}</p>`:''}
       ${ZHM?ex('步骤：一、上传平面图。二、设定方向（用手机指南针，或按图上的指北针转动）。三、拖动中心点到房子的中心。四、点选「大门」「卧室」等，再点图上的位置标记房间。','应用会把房子分成八个方位和中宫，标出今年与本月的飞星、太岁、岁破、三煞，以及您个人的八宅吉凶方，并逐个房间给出提醒和建议。房间需要您自己标记；自动识别房间需要付费的 AI 服务，目前没有使用。'):ex('Steps: 1. Upload your plan. 2. Set the direction (with your phone\'s compass, or by matching the north arrow on the plan). 3. Drag the centre point to the middle of your home. 4. Pick “Main door”, “Bedroom” and so on, then tap the plan to tag each room.','The app splits the home into eight directions plus the centre, marks this year\'s and this month\'s Flying Stars, Tai Sui, Year Breaker and Three Killings, and your own Eight Mansions good and bad directions, then gives notes and suggestions for each room. You tag the rooms yourself; recognising rooms automatically would need a paid AI service, so it isn\'t used.')}</div>${kc}</div>`;
     $('hmFile').onchange=e=>{const fl=e.target.files&&e.target.files[0];if(fl)loadPlan(fl)};
     bindHomeCommon();return;
@@ -9297,7 +9318,7 @@ function renderHome(zh){
         <div class="hmstep"><h3>3 · ${t('Tag your rooms','标记房间')}</h3>
           <p class="why">${t('Pick a room type, then tap where it is on the plan. Tag the main door, bedrooms, the stove, toilets and your desk.','先选房间类型，再点击图上的位置。请标记大门、卧室、炉灶、厕所和书桌。')}</p>
           <div class="hmchips">${chips}</div></div>
-        <div class="hmstep birth" style="border-bottom:0;padding-bottom:0"><label class="hmbtn"><input type="file" accept="image/*" id="hmFile" hidden>${t('Replace plan','更换平面图')}</label><button class="hmbtn" id="hmClear">${hmDel?t('Tap again to remove','再点一次即删除'):t('Remove plan','删除平面图')}</button></div>
+        ${pdfDoc&&pdfDoc.numPages>1?`<div class="hmstep"><h3>${t('PDF page','PDF 页面')}</h3><p class="why">${t('Pick the page that shows your floorplan. Changing page clears the room tags.','请选有平面图的那一页。换页会清除房间标记。')}</p><div class="birth"><select id="hmPg" aria-label="${t('PDF page','PDF 页面')}"${pdfBusy?' disabled':''}>${Array.from({length:pdfDoc.numPages},(_,i)=>`<option value="${i+1}"${pdfPage===i+1?' selected':''}>${t(`Page ${i+1} of ${pdfDoc.numPages}`,`第 ${i+1} 页 / 共 ${pdfDoc.numPages} 页`)}</option>`).join('')}</select></div></div>`:''}<div class="hmstep birth" style="border-bottom:0;padding-bottom:0"><label class="hmbtn"><input type="file" accept="image/*,application/pdf,.pdf" id="hmFile" hidden>${t('Replace plan','更换平面图')}</label><button class="hmbtn" id="hmClear">${hmDel?t('Tap again to remove','再点一次即删除'):t('Remove plan','删除平面图')}</button></div>
       </div>
     </div>
   </div>
@@ -9333,8 +9354,9 @@ function renderHome(zh){
   if($('hmCmpStop'))$('hmCmpStop').onclick=()=>{stopCompass();renderHome(hmZh)};
   $('hmAuto').onclick=()=>{if(!hmImgEl||!hmW)return;[home.cx,home.cy]=autoCentre(hmImgEl);saveHome();renderHome(hmZh)};
   $('hmFile').onchange=e=>{const fl=e.target.files&&e.target.files[0];if(fl)loadPlan(fl)};
+  if($('hmPg'))$('hmPg').onchange=e=>{if(pdfDoc&&!pdfBusy)renderPdfPage(+e.target.value)};
   $('hmClear').onclick=()=>{if(!hmDel){hmDel=true;renderHome(hmZh);setTimeout(()=>{if(hmDel){hmDel=false;renderHome(hmZh)}},4000);return}
-    hmDel=false;homeImg='';hmImgEl=null;hmW=hmH=0;hmMode='';hmFocus=-1;home=Object.assign(hmDefault(),{view:home.view,facing:home.facing});try{store&&store.removeItem(HIMG)}catch(e){};saveHome();renderHome(hmZh)};
+    hmDel=false;homeImg='';hmImgEl=null;pdfDoc=null;hmW=hmH=0;hmMode='';hmFocus=-1;home=Object.assign(hmDefault(),{view:home.view,facing:home.facing});try{store&&store.removeItem(HIMG)}catch(e){};saveHome();renderHome(hmZh)};
   bindHomeCommon();
 }
 function bindHomeCommon(){
